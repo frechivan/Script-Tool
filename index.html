@@ -194,7 +194,7 @@
       font-weight: 700;
       text-transform: uppercase;
       color: var(--accent);
-      margin-bottom: 3px;
+      margin-bottom: 4px;
     }
     .check-flag {
       background: var(--accent-soft);
@@ -203,6 +203,23 @@
       border-radius: 4px;
       font-size: 12px;
       font-weight: 600;
+    }
+    .seo-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      margin-top: 6px;
+    }
+    .hook-chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 8px 10px;
+      margin-bottom: 6px;
+      font-size: 12.5px;
     }
 
     table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12px; }
@@ -305,16 +322,43 @@
             </button>
             <button class="room-pill" data-room="affiliate" onclick="selectRoom('affiliate')">
               <strong>Affiliate</strong>
-              <span>BOF · Product Sales</span>
+              <span>BOF · SEO &amp; Sales</span>
             </button>
           </div>
 
           <label for="ideaInput">Video idea (one line is enough)</label>
           <textarea id="ideaInput" placeholder="e.g. Lagi akong nagqu-quit sa workout by week 2..."></textarea>
 
-          <div id="affiliateExtra" style="display:none;">
-            <label for="productDetails">Product details / label text (for honest-only claims)</label>
-            <textarea id="productDetails" placeholder="Paste product specs, key ingredients, or label notes here. Any missing info will be tagged [check]."></textarea>
+          <!-- AFFILIATE SEO & CONVERSION STRIP -->
+          <div id="affiliateExtra" style="display:none; margin-top:8px; padding:12px; background:var(--surface-2); border:1px solid var(--border); border-radius:10px;">
+            <div class="eyebrow" style="margin-bottom:4px;">Affiliate SEO &amp; Conversion Inputs</div>
+            <div class="row">
+              <div>
+                <label for="affPlatform">Target Platform</label>
+                <select id="affPlatform">
+                  <option value="TikTok Shop">TikTok Shop (Yellow Basket)</option>
+                  <option value="Shopee Video">Shopee Video</option>
+                  <option value="YouTube Shorts">YouTube Shorts</option>
+                  <option value="Facebook Reels">Facebook Reels</option>
+                </select>
+              </div>
+              <div>
+                <label for="affKeyword">Primary SEO Keyword</label>
+                <input type="text" id="affKeyword" placeholder="e.g. safe edge can opener Philippines" />
+              </div>
+            </div>
+            <div class="row">
+              <div>
+                <label for="affPrice">Price / Voucher / COD Note</label>
+                <input type="text" id="affPrice" placeholder="e.g. under ₱199, free shipping, COD" />
+              </div>
+              <div>
+                <label for="affObjection">Main Buyer Objection</label>
+                <input type="text" id="affObjection" placeholder="e.g. baka mapurol agad o mahirap linisin" />
+              </div>
+            </div>
+            <label for="productDetails">Product details / label text (honest-only claims)</label>
+            <textarea id="productDetails" placeholder="Paste product specs, key ingredients, or label notes. Missing info will be tagged [check]."></textarea>
           </div>
 
           <div class="row" style="margin-top:10px;">
@@ -358,6 +402,7 @@
               <h2 id="scriptTitle">Generated Script</h2>
             </div>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn small secondary" id="refreshScriptBtn" onclick="refreshCurrentScript()">↻ Refresh / Improve</button>
               <button class="btn small secondary" onclick="copyMarkdown()">Copy .md</button>
               <button class="btn small secondary" onclick="downloadMarkdown()">Download .md</button>
               <button class="btn small" onclick="saveCurrentScript()">Save &amp; Send to Board</button>
@@ -431,7 +476,7 @@
     <div class="card">
       <div class="eyebrow">Idea Engine · 1 → 10</div>
       <h1>Idea Variations</h1>
-      <p class="muted">Turn one topic into 10 distinct short-form formats so you never run out of angles.</p>
+      <p class="muted">Turn one topic into 10 distinct short-form formats. Hit <strong>Refresh / More Ideas</strong> to force brand-new, sharper angles without repeating old ones.</p>
 
       <label for="varInput">Base idea or topic</label>
       <input type="text" id="varInput" placeholder="e.g. Budget coffee setup at home" />
@@ -445,8 +490,9 @@
             <option value="filipino">Filipino</option>
           </select>
         </div>
-        <div style="display:flex; align-items:flex-end;">
-          <button class="btn" id="varBtn" onclick="runVariations()">Generate 10 Angles</button>
+        <div style="display:flex; align-items:flex-end; gap:8px;">
+          <button class="btn" id="varBtn" onclick="runVariations(false)">Generate 10 Angles</button>
+          <button class="btn secondary" id="varRefreshBtn" style="display:none;" onclick="runVariations(true)">↻ Refresh / More Ideas</button>
         </div>
       </div>
     </div>
@@ -519,12 +565,12 @@
 
 <script>
   const WORKER_URL = "https://script-room-proxy.moneyfvk.workers.dev";
-  const STORAGE_KEY = "personal_script_room_v2";
+  const STORAGE_KEY = "personal_script_room_v3";
 
   const SYSTEM_PROMPTS = {
     reach: "You are REACH (TOF). Find ONE specific moment, before state, concrete numbers, and tension. Output strictly valid JSON.",
     trust: "You are TRUST (MOF). Teach ONE repeatable method with proof and a clear bridge to the creator's offer/lead magnet. Output strictly valid JSON.",
-    affiliate: "You are AFFILIATE (BOF). Use only provided product details. Never invent prices/results; mark unverified claims with [check]. Output strictly valid JSON."
+    affiliate: "You are an expert Filipino AFFILIATE SEO & conversion scriptwriter (BOF). Use natural Metro Manila Taglish cadence (diskarte, sulit, walang sabit—never stiff textbook Tagalog). Optimize for search-intent keywords, high CTR hooks in seconds 0-3, demo proof, objection handling, honesty ('who should skip this'), and clear platform CTAs (yellow basket/voucher/COD). NEVER invent prices, specs, or results; mark unverified claims with [check]. Output strictly valid JSON."
   };
 
   let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {
@@ -542,8 +588,9 @@
   };
 
   let activeRoom = "reach";
-  let session = { round: 0, maxRounds: 3, idea: "", language: "taglish", answers: [], currentScript: null };
+  let session = { round: 0, maxRounds: 3, idea: "", language: "taglish", answers: [], currentScript: null, revision: 0 };
   let lastPolishedReview = "";
+  let seenVariations = [];
 
   function persist() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
 
@@ -576,6 +623,16 @@
     div.className = "log-item";
     div.innerHTML = `<strong>${title}</strong>${text}`;
     el.prepend(div);
+  }
+
+  function getAffiliateContext() {
+    return {
+      platform: document.getElementById("affPlatform").value,
+      primary_keyword: document.getElementById("affKeyword").value.trim(),
+      price_note: document.getElementById("affPrice").value.trim(),
+      main_objection: document.getElementById("affObjection").value.trim(),
+      product_details: document.getElementById("productDetails").value.trim()
+    };
   }
 
   function refreshUI() {
@@ -648,12 +705,13 @@
       idea,
       language: document.getElementById("langSelect").value,
       answers: [],
-      currentScript: null
+      currentScript: null,
+      revision: 0
     };
     document.getElementById("scriptCard").style.display = "none";
     document.getElementById("liveLog").innerHTML = "";
     addLog("Session Started", `${activeRoom.toUpperCase()} · ${session.language} · ${session.maxRounds} rounds`);
-    runTurn();
+    runTurn(false, false);
   }
 
   function skipToScript() {
@@ -665,27 +723,46 @@
       idea,
       language: document.getElementById("langSelect").value,
       answers: [],
-      currentScript: null
+      currentScript: null,
+      revision: 0
     };
     document.getElementById("interviewCard").style.display = "none";
-    runTurn(true);
+    runTurn(true, false);
   }
 
-  async function runTurn(forceWrite = false) {
+  async function refreshCurrentScript() {
+    if (!session.currentScript) return;
+    session.revision++;
+    const btn = document.getElementById("refreshScriptBtn");
+    btn.disabled = true; btn.textContent = "↻ Improving...";
+    await runTurn(true, true);
+    btn.disabled = false; btn.textContent = "↻ Refresh / Improve";
+  }
+
+  async function runTurn(forceWrite = false, isImprove = false) {
+    const aff = getAffiliateContext();
     if (!state.demoMode) {
       try {
-        addLog("Thinking...", `Calling Cloudflare Worker (${forceWrite ? "writing script" : "round " + session.round})`);
+        addLog("Thinking...", isImprove ? `Forcing improved script (rev ${session.revision})` : `Calling Cloudflare Worker (${forceWrite ? "writing script" : "round " + session.round})`);
+        const improveInstruction = isImprove && session.currentScript
+          ? `\nIMPROVE MODE (Revision #${session.revision}): Your previous script was:\n${JSON.stringify({ title: session.currentScript.title, spoken_hook: session.currentScript.spoken_hook, value: session.currentScript.value })}\nYou MUST generate a noticeably STRONGER, fresher, higher-CTR script with a completely DIFFERENT hook angle, tighter pacing, stronger visual proof, and better SEO/conversion power. Do NOT repeat the previous hook.`
+          : "";
+
+        const schemaHint = activeRoom === "affiliate"
+          ? `{"phase":"script","title":"...","text_hook":"...","spoken_hook":"...","visual_hook":"...","hook_variants":["...","...","..."],"follow_up":"...","value":"...","closing":"...","cta":"...","shot_list":[{"beat":"0-3s Hook","framing":"...","action":"..."}],"edit_guide":"...","check_flags":["..."],"seo_package":{"keywords":["..."],"caption":"...","hashtags":["#..."],"disclosure_note":"..."}}`
+          : `{"phase":"script","title":"...","text_hook":"...","spoken_hook":"...","visual_hook":"...","follow_up":"...","value":"...","closing":"...","cta":"...","shot_list":[{"beat":"...","framing":"...","action":"..."}],"edit_guide":"...","check_flags":["..."]}`;
+
         const prompt = `${SYSTEM_PROMPTS[activeRoom]}
 Profile: ${JSON.stringify(state.profile)}
 Language: ${session.language}
 Idea: ${session.idea}
-Product details: ${document.getElementById("productDetails").value}
+${activeRoom === "affiliate" ? `Affiliate Context: ${JSON.stringify(aff)}` : ""}
 Round: ${session.round} of ${session.maxRounds}. force_write=${forceWrite}.
-Answers so far: ${JSON.stringify(session.answers)}
+Answers so far: ${JSON.stringify(session.answers)}${improveInstruction}
 If round <= maxRounds and not force_write, return JSON: {"phase":"interview","question":"...","options":["...","...","..."]}.
-Otherwise return JSON: {"phase":"script","title":"...","text_hook":"...","spoken_hook":"...","visual_hook":"...","follow_up":"...","value":"...","closing":"...","cta":"...","shot_list":[{"beat":"...","framing":"...","action":"..."}],"edit_guide":"...","check_flags":["..."]}.`;
+Otherwise return JSON: ${schemaHint}.`;
         const parsed = await callWorker(prompt);
-        if (parsed.phase === "interview") return renderQuestion(parsed);
+        if (parsed.phase === "interview" && !isImprove) return renderQuestion(parsed);
         return renderScript(parsed);
       } catch (err) {
         addLog("Worker Error (showing Demo fallback)", err.message);
@@ -704,21 +781,36 @@ Otherwise return JSON: {"phase":"script","title":"...","text_hook":"...","spoken
       const moment = session.answers[0]?.a || "Week 2, Tuesday 6 AM";
       const num = session.answers[1]?.a || "[check] add your exact number";
       renderScript({
-        title: session.idea.slice(0, 48),
-        text_hook: "Hindi ikaw ang problema.",
-        spoken_hook: `Kung na-stuck ka sa "${session.idea}", hindi ikaw ang problema.`,
-        visual_hook: "Close-up of your desk / setup right before you start.",
-        follow_up: `Real talk: nangyari rin 'to sa akin — ${moment}. Numbers ko nun: ${num}.`,
-        value: "Nag-adjust ako ng system imbes na maghanap ng motivation. Isa lang per video, klaro agad.",
-        closing: "Kaya kung nagre-restart ka na naman, baguhin mo lang yung unang step.",
-        cta: state.profile.offer || "Comment GUIDE para sa free template.",
-        shot_list: [
-          { beat: "Hook (0–3s)", framing: "Close-up", action: "Eye contact, text hook on screen" },
-          { beat: "Follow-up (3–15s)", framing: "Medium", action: "Show the real setup/proof" },
-          { beat: "Value + CTA", framing: "Medium", action: "Deliver 1 clear takeaway + point to caption" }
+        title: session.idea.slice(0, 48) + (isImprove ? ` (Improved v${session.revision})` : ""),
+        text_hook: aff.primary_keyword || "Hindi ikaw ang problema.",
+        spoken_hook: isImprove
+          ? `Huwag mo bilhin 'to bago mo makita yung actual demo sa ${session.idea}.`
+          : `Kung na-stuck ka sa "${session.idea}", hindi ikaw ang problema.`,
+        visual_hook: "Close-up demo within first 2 seconds showing the actual product/result.",
+        hook_variants: [
+          `Akala ko gimik lang 'tong ${session.idea}—hanggang ginamit ko sa umaga.`,
+          `Kung ayaw mo ng ${aff.main_objection || "sayang pera"}, ganito yung piliin mo.`,
+          `Worth it ba talaga under ${aff.price_note || "[check] price"}? Tingnan natin.`
         ],
-        edit_guide: "CapCut: Cut all dead air, bold captions on every spoken line, confirm any [check] markers before posting.",
-        check_flags: ["Confirm your exact numbers/timeframe before filming."]
+        follow_up: `Real talk: nangyari rin 'to sa akin — ${moment}. Numbers ko nun: ${num}.`,
+        value: "Show actual proof first, tapos honest trade-off kung sino ang hindi bagay dito.",
+        closing: "Solid 'to kung ang hanap mo ay practical at walang sabit araw-araw.",
+        cta: activeRoom === "affiliate"
+          ? `Check mo yung ${aff.platform} link/yellow basket habang may voucher [check].`
+          : (state.profile.offer || "Comment GUIDE para sa free template."),
+        shot_list: [
+          { beat: "0-3s Hook", framing: "Close-up", action: "Physical demo + SEO text hook on screen" },
+          { beat: "3-12s Problem & Demo", framing: "Medium", action: "Show real use + answer main objection" },
+          { beat: "12-25s Fit & CTA", framing: "Medium", action: "Honest caveat + point to basket/caption" }
+        ],
+        edit_guide: "CapCut: Cut dead air, bold high-contrast captions, keep keyword visible in the first 3 seconds.",
+        check_flags: ["Confirm live price/voucher/COD availability before posting."],
+        seo_package: activeRoom === "affiliate" ? {
+          keywords: [aff.primary_keyword || session.idea, "TikTok Shop Philippines", "sulit finds"],
+          caption: `Honest review: ${session.idea}. ${aff.price_note ? "Check current " + aff.price_note : "[check price/voucher]"} bago mag-checkout!`,
+          hashtags: ["#BudolFindsPH", "#SulitFinds", "#AffiliatePH", "#HonestReviewPH"],
+          disclosure_note: "Affiliate link / commission disclosure — verify platform toggle before posting."
+        } : null
       });
     }
   }
@@ -749,7 +841,7 @@ Otherwise return JSON: {"phase":"script","title":"...","text_hook":"...","spoken
     session.answers.push({ q, a });
     addLog(`Round ${session.round}`, a);
     session.round++;
-    runTurn(session.round > session.maxRounds);
+    runTurn(session.round > session.maxRounds, false);
   }
 
   function highlightCheck(str) {
@@ -760,23 +852,38 @@ Otherwise return JSON: {"phase":"script","title":"...","text_hook":"...","spoken
     session.currentScript = { ...s, id: Date.now(), room: activeRoom, language: session.language, status: "idea" };
     document.getElementById("interviewCard").style.display = "none";
     document.getElementById("scriptCard").style.display = "block";
-    document.getElementById("scriptMeta").textContent = `${activeRoom.toUpperCase()} · ${session.language.toUpperCase()} · READY ✓`;
+    document.getElementById("scriptMeta").textContent = `${activeRoom.toUpperCase()} · ${session.language.toUpperCase()}${session.revision ? " · REV " + session.revision : ""} · READY ✓`;
     document.getElementById("scriptTitle").textContent = s.title;
 
     const shots = (s.shot_list || []).map(x => `<tr><td>${x.beat}</td><td>${x.framing}</td><td>${x.action}</td></tr>`).join("");
     const flags = (s.check_flags || []).map(f => `<span class="badge fix">${f}</span>`).join(" ");
+    const variantsHtml = (s.hook_variants && s.hook_variants.length)
+      ? `<div class="script-block"><div class="script-label">A/B Hook Variants (For Higher CTR)</div>${s.hook_variants.map((h, i) => `<div class="hook-chip"><strong>#${i + 1}:</strong> ${highlightCheck(h)}</div>`).join("")}</div>`
+      : "";
+    const seoHtml = s.seo_package
+      ? `<div class="script-block"><div class="script-label">Affiliate SEO &amp; Publishing Package</div>
+          <div class="seo-box">
+            <strong>Keywords:</strong> ${(s.seo_package.keywords || []).join(", ")}<br/>
+            <strong>Caption:</strong> ${highlightCheck(s.seo_package.caption || "")}<br/>
+            <strong>Hashtags:</strong> ${(s.seo_package.hashtags || []).join(" ")}<br/>
+            <strong>Disclosure:</strong> ${s.seo_package.disclosure_note || "Enable affiliate/paid partnership disclosure."}
+          </div>
+        </div>`
+      : "";
 
     document.getElementById("scriptBody").innerHTML = `
       <div class="script-block"><div class="script-label">Text Hook</div>${highlightCheck(s.text_hook)}</div>
       <div class="script-block"><div class="script-label">Spoken Hook</div>${highlightCheck(s.spoken_hook)}</div>
       <div class="script-block"><div class="script-label">Visual Hook</div>${highlightCheck(s.visual_hook)}</div>
+      ${variantsHtml}
       <div class="script-block"><div class="script-label">Follow Up</div>${highlightCheck(s.follow_up)}</div>
-      <div class="script-block"><div class="script-label">Core Value</div>${highlightCheck(s.value)}</div>
+      <div class="script-block"><div class="script-label">Core Value / Demo</div>${highlightCheck(s.value)}</div>
       <div class="script-block"><div class="script-label">Closing</div>${highlightCheck(s.closing)}</div>
       <div class="script-block"><div class="script-label">CTA</div>${highlightCheck(s.cta)}</div>
       <div class="script-block"><div class="script-label">Shot List</div><table><tr><th>Beat</th><th>Framing</th><th>Action</th></tr>${shots}</table></div>
       <div class="script-block"><div class="script-label">Editing Guide</div>${s.edit_guide || ""}</div>
-      <div class="script-block"><div class="script-label">[check] Flags</div>${flags || '<span class="badge keep">No unverified lines</span>'}</div>
+      ${seoHtml}
+      <div class="script-block"><div class="script-label">[check] Pre-Publish Flags</div>${flags || '<span class="badge keep">No unverified lines</span>'}</div>
     `;
     addLog("Script Ready", s.title);
   }
@@ -840,21 +947,27 @@ Use status "KEEP" or "FIX". Only fill rewrite when status is "FIX".`;
     alert("Polished draft copied!");
   }
 
-  // IDEA VARIATIONS (1 -> 10)
-  async function runVariations() {
+  // IDEA VARIATIONS (1 -> 10) WITH FORCED-IMPROVE REFRESH
+  async function runVariations(isRefresh = false) {
     const idea = document.getElementById("varInput").value.trim();
     if (!idea) return alert("Enter a base idea first!");
     const lang = document.getElementById("varLang").value;
-    const btn = document.getElementById("varBtn");
-    btn.disabled = true; btn.textContent = "Generating...";
+    const btn = isRefresh ? document.getElementById("varRefreshBtn") : document.getElementById("varBtn");
+    const originalText = btn.textContent;
+    btn.disabled = true; btn.textContent = isRefresh ? "↻ Improving..." : "Generating...";
+
+    if (!isRefresh) seenVariations = [];
 
     let result;
     if (!state.demoMode) {
       try {
-        const prompt = `You are a short-form content strategist. Turn 1 base idea into 10 distinct video angles (mix of reach, trust, affiliate).
+        const refreshRule = isRefresh && seenVariations.length
+          ? `\nREFRESH / IMPROVE MODE: Do NOT repeat ANY of these previously generated hooks:\n${seenVariations.map(h => "- " + h).join("\n")}\nDeliver 10 noticeably SHARPER, higher-CTR, more specific, curiosity-driven angles with stronger search intent.`
+          : "";
+        const prompt = `You are an expert Filipino short-form strategist & affiliate SEO specialist. Turn 1 base idea into 10 distinct video angles (mix of reach, trust, affiliate).
 Profile: ${JSON.stringify(state.profile)}
 Language: ${lang}
-Base idea: ${idea}
+Base idea: ${idea}${refreshRule}
 Return ONLY valid JSON: {"variations":[{"format":"Story|Myth-Bust|POV|Before/After|Mistake|Listicle|Demo|Hot Take|FAQ|Comparison","room":"reach|trust|affiliate","hook":"...","angle":"..."}]}. Generate exactly 10 items.`;
         result = await callWorker(prompt);
       } catch (err) {
@@ -873,6 +986,8 @@ Return ONLY valid JSON: {"variations":[{"format":"Story|Myth-Bust|POV|Before/Aft
       };
     }
 
+    result.variations.forEach(v => { if (v.hook) seenVariations.push(v.hook); });
+
     document.getElementById("varGrid").innerHTML = result.variations.map(v => `
       <div class="var-card">
         <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -886,7 +1001,8 @@ Return ONLY valid JSON: {"variations":[{"format":"Story|Myth-Bust|POV|Before/Aft
     `).join("");
 
     document.getElementById("varOutput").style.display = "block";
-    btn.disabled = false; btn.textContent = "Generate 10 Angles";
+    document.getElementById("varRefreshBtn").style.display = "inline-block";
+    btn.disabled = false; btn.textContent = originalText;
   }
 
   function useVariation(text, room, lang) {
@@ -898,13 +1014,19 @@ Return ONLY valid JSON: {"variations":[{"format":"Story|Myth-Bust|POV|Before/Aft
   }
 
   function toMarkdown(s) {
-    return `# ${s.title}\n\n- **Text Hook:** ${s.text_hook}\n- **Spoken Hook:** ${s.spoken_hook}\n- **Visual Hook:** ${s.visual_hook}\n\n## Follow Up\n${s.follow_up}\n\n## Value\n${s.value}\n\n## Closing\n${s.closing}\n\n## CTA\n${s.cta}\n\n## Editing Guide\n${s.edit_guide}\n`;
+    const variants = (s.hook_variants && s.hook_variants.length)
+      ? `\n## A/B Hook Variants\n${s.hook_variants.map((h, i) => `${i + 1}. ${h}`).join("\n")}\n`
+      : "";
+    const seo = s.seo_package
+      ? `\n## Affiliate SEO Package\n- **Keywords:** ${(s.seo_package.keywords || []).join(", ")}\n- **Caption:** ${s.seo_package.caption || ""}\n- **Hashtags:** ${(s.seo_package.hashtags || []).join(" ")}\n- **Disclosure:** ${s.seo_package.disclosure_note || ""}\n`
+      : "";
+    return `# ${s.title}\n\n- **Text Hook:** ${s.text_hook}\n- **Spoken Hook:** ${s.spoken_hook}\n- **Visual Hook:** ${s.visual_hook}\n${variants}\n## Follow Up\n${s.follow_up}\n\n## Value / Demo\n${s.value}\n\n## Closing\n${s.closing}\n\n## CTA\n${s.cta}\n\n## Editing Guide\n${s.edit_guide}\n${seo}`;
   }
 
   function copyMarkdown() {
     if (!session.currentScript) return;
     navigator.clipboard.writeText(toMarkdown(session.currentScript));
-    addLog("Copied", "Script copied as Markdown.");
+    addLog("Copied", "Script + SEO package copied as Markdown.");
   }
 
   function downloadMarkdown() {
@@ -918,6 +1040,10 @@ Return ONLY valid JSON: {"variations":[{"format":"Story|Myth-Bust|POV|Before/Aft
 
   function saveCurrentScript() {
     if (!session.currentScript) return;
+    const hasCheck = JSON.stringify(session.currentScript).toLowerCase().includes("[check]");
+    if (hasCheck && !confirm("Heads up: This script still has [check] flags. Save it to the board anyway? (Remember to verify before posting.)")) {
+      return;
+    }
     state.scripts.unshift(session.currentScript);
     persist();
     addLog("Saved", "Added to Saved Scripts and Content Board.");
