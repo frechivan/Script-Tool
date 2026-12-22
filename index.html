@@ -40,21 +40,21 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
     }
     .brand { font-weight: 800; letter-spacing: -0.02em; font-size: 16px; }
     .brand span { color: var(--accent); }
 
-    nav { display: flex; gap: 6px; flex-wrap: wrap; }
+    nav { display: flex; gap: 5px; flex-wrap: wrap; }
     .nav-btn {
       background: transparent;
       border: 1px solid transparent;
       color: var(--muted);
-      padding: 7px 12px;
+      padding: 7px 11px;
       border-radius: 8px;
       cursor: pointer;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
     }
     .nav-btn.active, .nav-btn:hover {
@@ -242,6 +242,30 @@
       font-size: 12px;
     }
     .board-card strong { display: block; margin-bottom: 4px; }
+
+    .review-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .var-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 720px) { .var-grid { grid-template-columns: 1fr; } }
+    .var-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+    }
   </style>
 </head>
 <body>
@@ -249,10 +273,12 @@
 <header>
   <div class="brand">Personal <span>Script Room</span></div>
   <nav>
-    <button class="nav-btn active" onclick="switchTab('studio', this)">Script Studio</button>
-    <button class="nav-btn" onclick="switchTab('profile', this)">Profile &amp; Teach</button>
-    <button class="nav-btn" onclick="switchTab('board', this)">Content Board</button>
-    <button class="nav-btn" onclick="switchTab('saved', this)">Saved Scripts</button>
+    <button class="nav-btn active" data-tab="studio" onclick="switchTab('studio', this)">Script Studio</button>
+    <button class="nav-btn" data-tab="review" onclick="switchTab('review', this)">Review My Script</button>
+    <button class="nav-btn" data-tab="ideas" onclick="switchTab('ideas', this)">Idea Variations</button>
+    <button class="nav-btn" data-tab="profile" onclick="switchTab('profile', this)">Profile &amp; Teach</button>
+    <button class="nav-btn" data-tab="board" onclick="switchTab('board', this)">Content Board</button>
+    <button class="nav-btn" data-tab="saved" onclick="switchTab('saved', this)">Saved Scripts</button>
   </nav>
   <button id="modeToggleBtn" class="badge fix" onclick="toggleDemoMode()" title="Click to toggle Live vs Demo mode">
     WORKER LIVE
@@ -315,7 +341,6 @@
           </div>
         </div>
 
-        <!-- INTERVIEW BOX -->
         <div id="interviewCard" class="card" style="display:none;">
           <div class="eyebrow" id="roundLabel">Round 1 of 3</div>
           <h2 id="questionText">Question goes here...</h2>
@@ -326,7 +351,6 @@
           </div>
         </div>
 
-        <!-- SCRIPT OUTPUT -->
         <div id="scriptCard" class="card" style="display:none;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
             <div>
@@ -343,7 +367,6 @@
         </div>
       </div>
 
-      <!-- LIVE LOG SIDEBAR -->
       <div>
         <div class="card">
           <div class="eyebrow">Live Log</div>
@@ -359,6 +382,77 @@
           <div id="profileSnapshot" class="muted" style="font-size:12px;"></div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- REVIEW MY SCRIPT -->
+  <section id="view-review" class="view">
+    <div class="card">
+      <div class="eyebrow">Selective Line Fixes</div>
+      <h1>Review My Script</h1>
+      <p class="muted">Paste a rough draft. Keeps what already sounds like you (<strong>KEEP</strong>) and only flags lines that hurt retention or sound generic (<strong>FIX</strong>).</p>
+
+      <label for="reviewInput">Your draft script</label>
+      <textarea id="reviewInput" style="min-height:130px;" placeholder="Paste your draft script here..."></textarea>
+
+      <div class="row" style="margin-top:10px;">
+        <div>
+          <label for="reviewLang">Language</label>
+          <select id="reviewLang">
+            <option value="taglish">Taglish</option>
+            <option value="english">English</option>
+            <option value="filipino">Filipino</option>
+          </select>
+        </div>
+        <div style="display:flex; align-items:flex-end;">
+          <button class="btn" id="reviewBtn" onclick="runReview()">Review draft</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="reviewOutput" class="card" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+        <div>
+          <div class="eyebrow">Line-by-Line Notes</div>
+          <h2 id="reviewSummary">Review Ready</h2>
+        </div>
+        <button class="btn small secondary" onclick="copyPolishedReview()">Copy Polished Version</button>
+      </div>
+      <div id="reviewItems"></div>
+      <div class="script-block" style="margin-top:12px;">
+        <div class="script-label">Polished Draft</div>
+        <div id="reviewPolished" style="white-space:pre-wrap; font-size:13px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IDEA VARIATIONS -->
+  <section id="view-ideas" class="view">
+    <div class="card">
+      <div class="eyebrow">Idea Engine · 1 → 10</div>
+      <h1>Idea Variations</h1>
+      <p class="muted">Turn one topic into 10 distinct short-form formats so you never run out of angles.</p>
+
+      <label for="varInput">Base idea or topic</label>
+      <input type="text" id="varInput" placeholder="e.g. Budget coffee setup at home" />
+
+      <div class="row" style="margin-top:10px;">
+        <div>
+          <label for="varLang">Language</label>
+          <select id="varLang">
+            <option value="taglish">Taglish</option>
+            <option value="english">English</option>
+            <option value="filipino">Filipino</option>
+          </select>
+        </div>
+        <div style="display:flex; align-items:flex-end;">
+          <button class="btn" id="varBtn" onclick="runVariations()">Generate 10 Angles</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="varOutput" style="display:none;">
+      <div id="varGrid" class="var-grid"></div>
     </div>
   </section>
 
@@ -449,6 +543,7 @@
 
   let activeRoom = "reach";
   let session = { round: 0, maxRounds: 3, idea: "", language: "taglish", answers: [], currentScript: null };
+  let lastPolishedReview = "";
 
   function persist() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
 
@@ -463,7 +558,8 @@
     document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
     document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
     document.getElementById("view-" + tab).classList.add("active");
-    el.classList.add("active");
+    const btn = el || document.querySelector(`.nav-btn[data-tab="${tab}"]`);
+    if (btn) btn.classList.add("active");
     if (tab === "board") renderBoard();
     if (tab === "saved") renderSaved();
   }
@@ -530,6 +626,19 @@
     location.reload();
   }
 
+  async function callWorker(promptText) {
+    const res = await fetch(WORKER_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ prompt: promptText })
+    });
+    if (!res.ok) throw new Error(`Worker HTTP ${res.status}`);
+    const data = await res.json();
+    if (data.error) throw new Error(data.error.message || JSON.stringify(data.error));
+    const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
+    return JSON.parse(raw);
+  }
+
   function startInterview() {
     const idea = document.getElementById("ideaInput").value.trim();
     if (!idea) return alert("Drop a 1-line idea first!");
@@ -562,21 +671,6 @@
     runTurn(true);
   }
 
-  async function callWorker(promptText) {
-    const res = await fetch(WORKER_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ prompt: promptText })
-    });
-    if (!res.ok) {
-      throw new Error(`Worker HTTP ${res.status}`);
-    }
-    const data = await res.json();
-    if (data.error) throw new Error(data.error.message || JSON.stringify(data.error));
-    const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
-    return JSON.parse(raw);
-  }
-
   async function runTurn(forceWrite = false) {
     if (!state.demoMode) {
       try {
@@ -598,7 +692,6 @@ Otherwise return JSON: {"phase":"script","title":"...","text_hook":"...","spoken
       }
     }
 
-    // DEMO MODE / FALLBACK
     if (!forceWrite && session.round <= session.maxRounds) {
       const demoQs = [
         { q: "When did this exact moment happen?", opts: ["Tuesday 6 AM before work", "After a 10-hour shift at my desk", "Right before paying bills"] },
@@ -686,6 +779,122 @@ Otherwise return JSON: {"phase":"script","title":"...","text_hook":"...","spoken
       <div class="script-block"><div class="script-label">[check] Flags</div>${flags || '<span class="badge keep">No unverified lines</span>'}</div>
     `;
     addLog("Script Ready", s.title);
+  }
+
+  // REVIEW MY SCRIPT
+  async function runReview() {
+    const draft = document.getElementById("reviewInput").value.trim();
+    if (!draft) return alert("Paste a draft script first!");
+    const lang = document.getElementById("reviewLang").value;
+    const btn = document.getElementById("reviewBtn");
+    btn.disabled = true; btn.textContent = "Reviewing...";
+
+    let result;
+    if (!state.demoMode) {
+      try {
+        const prompt = `You are a sharp short-form script editor. Review the creator's draft line by line.
+KEEP lines that sound natural and specific. FIX lines that are generic, slow, robotic, or weak.
+Profile: ${JSON.stringify(state.profile)}
+Language: ${lang}
+Draft: ${draft}
+Return ONLY valid JSON: {"summary":"...","items":[{"status":"KEEP","line":"...","note":"...","rewrite":""}],"polished_draft":"..."}.
+Use status "KEEP" or "FIX". Only fill rewrite when status is "FIX".`;
+        result = await callWorker(prompt);
+      } catch (err) {
+        alert("Worker error: " + err.message + " — showing Demo output.");
+      }
+    }
+
+    if (!result) {
+      result = {
+        summary: "Strong core idea, just tighten the opening line.",
+        items: [
+          { status: "FIX", line: draft.split("\n")[0] || draft.slice(0, 60), note: "Lead directly with the tension/moment instead of setup.", rewrite: "Akala ko discipline ang kulang — mali pala yung setup." },
+          { status: "KEEP", line: draft.split("\n")[1] || "Your main lesson", note: "Clear and conversational.", rewrite: "" }
+        ],
+        polished_draft: "Akala ko discipline ang kulang — mali pala yung setup.\n\n" + draft
+      };
+    }
+
+    lastPolishedReview = result.polished_draft || "";
+    document.getElementById("reviewSummary").textContent = result.summary || "Review Complete";
+    document.getElementById("reviewPolished").textContent = lastPolishedReview;
+    document.getElementById("reviewItems").innerHTML = (result.items || []).map(item => `
+      <div class="review-item">
+        <div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:6px; align-items:center;">
+          <span class="badge ${item.status === "KEEP" ? "keep" : "fix"}">${item.status}</span>
+          <span class="muted" style="font-size:11.5px;">${item.note || ""}</span>
+        </div>
+        <div style="font-size:13px;">${item.line || ""}</div>
+        ${item.rewrite ? `<div style="margin-top:6px; font-size:12.5px; color:var(--green);">→ ${item.rewrite}</div>` : ""}
+      </div>
+    `).join("");
+
+    document.getElementById("reviewOutput").style.display = "block";
+    btn.disabled = false; btn.textContent = "Review draft";
+  }
+
+  function copyPolishedReview() {
+    if (!lastPolishedReview) return;
+    navigator.clipboard.writeText(lastPolishedReview);
+    alert("Polished draft copied!");
+  }
+
+  // IDEA VARIATIONS (1 -> 10)
+  async function runVariations() {
+    const idea = document.getElementById("varInput").value.trim();
+    if (!idea) return alert("Enter a base idea first!");
+    const lang = document.getElementById("varLang").value;
+    const btn = document.getElementById("varBtn");
+    btn.disabled = true; btn.textContent = "Generating...";
+
+    let result;
+    if (!state.demoMode) {
+      try {
+        const prompt = `You are a short-form content strategist. Turn 1 base idea into 10 distinct video angles (mix of reach, trust, affiliate).
+Profile: ${JSON.stringify(state.profile)}
+Language: ${lang}
+Base idea: ${idea}
+Return ONLY valid JSON: {"variations":[{"format":"Story|Myth-Bust|POV|Before/After|Mistake|Listicle|Demo|Hot Take|FAQ|Comparison","room":"reach|trust|affiliate","hook":"...","angle":"..."}]}. Generate exactly 10 items.`;
+        result = await callWorker(prompt);
+      } catch (err) {
+        alert("Worker error: " + err.message + " — showing Demo output.");
+      }
+    }
+
+    if (!result || !result.variations) {
+      result = {
+        variations: [
+          { format: "Story", room: "reach", hook: `Unang subok ko sa ${idea}, sablay agad.`, angle: "Share the specific day it clicked." },
+          { format: "Myth-Bust", room: "trust", hook: `Hindi mo kailangan ng mahal para sa ${idea}.`, angle: "Debunk the #1 beginner excuse." },
+          { format: "Mistake", room: "trust", hook: `3 maling gawa sa ${idea}.`, angle: "Quick rapid-fire fixes." },
+          { format: "Demo", room: "affiliate", hook: `Ganito ko ginagamit ito araw-araw.`, angle: "Show one real-life result." }
+        ]
+      };
+    }
+
+    document.getElementById("varGrid").innerHTML = result.variations.map(v => `
+      <div class="var-card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span class="badge fix">${v.format}</span>
+          <span class="muted" style="font-size:11px; text-transform:uppercase;">${v.room}</span>
+        </div>
+        <strong>${v.hook}</strong>
+        <p class="muted" style="font-size:12px;">${v.angle}</p>
+        <button class="btn small secondary" style="margin-top:auto;" onclick='useVariation(${JSON.stringify(v.hook + " — " + v.angle)}, "${v.room}", "${lang}")'>Use in Studio →</button>
+      </div>
+    `).join("");
+
+    document.getElementById("varOutput").style.display = "block";
+    btn.disabled = false; btn.textContent = "Generate 10 Angles";
+  }
+
+  function useVariation(text, room, lang) {
+    document.getElementById("ideaInput").value = text;
+    document.getElementById("langSelect").value = lang;
+    selectRoom(["reach", "trust", "affiliate"].includes(room) ? room : "reach");
+    switchTab("studio");
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function toMarkdown(s) {
