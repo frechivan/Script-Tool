@@ -74,6 +74,7 @@
       cursor: pointer;
     }
     .btn:hover { filter: brightness(1.08); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn.secondary {
       background: var(--surface-2);
       color: var(--text);
@@ -113,7 +114,7 @@
     p.muted { color: var(--muted); font-size: 13px; }
 
     label { display: block; font-size: 12px; color: var(--muted); margin: 12px 0 4px; font-weight: 600; }
-    input[type="text"], input[type="password"], textarea, select {
+    input[type="text"], textarea, select {
       width: 100%;
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -174,9 +175,11 @@
       font-size: 10px;
       font-weight: 700;
       text-transform: uppercase;
-      padding: 3px 7px;
+      padding: 4px 8px;
       border-radius: 999px;
       letter-spacing: 0.05em;
+      cursor: pointer;
+      border: none;
     }
     .badge.fix { background: var(--accent-soft); color: var(--accent); }
     .badge.keep { background: var(--green-soft); color: var(--green); }
@@ -239,26 +242,6 @@
       font-size: 12px;
     }
     .board-card strong { display: block; margin-bottom: 4px; }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.7);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 50;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      width: 100%;
-      max-width: 460px;
-    }
   </style>
 </head>
 <body>
@@ -266,15 +249,14 @@
 <header>
   <div class="brand">Personal <span>Script Room</span></div>
   <nav>
-    <button class="nav-btn active" onclick="switchTab('studio')">Script Studio</button>
-    <button class="nav-btn" onclick="switchTab('profile')">Profile &amp; Teach</button>
-    <button class="nav-btn" onclick="switchTab('board')">Content Board</button>
-    <button class="nav-btn" onclick="switchTab('saved')">Saved Scripts</button>
+    <button class="nav-btn active" onclick="switchTab('studio', this)">Script Studio</button>
+    <button class="nav-btn" onclick="switchTab('profile', this)">Profile &amp; Teach</button>
+    <button class="nav-btn" onclick="switchTab('board', this)">Content Board</button>
+    <button class="nav-btn" onclick="switchTab('saved', this)">Saved Scripts</button>
   </nav>
-  <div class="row" style="flex:0; gap:8px;">
-    <span id="modeIndicator" class="badge keep">DEMO MODE</span>
-    <button class="btn secondary small" onclick="openSettings()">API / Settings</button>
-  </div>
+  <button id="modeToggleBtn" class="badge fix" onclick="toggleDemoMode()" title="Click to toggle Live vs Demo mode">
+    WORKER LIVE
+  </button>
 </header>
 
 <main>
@@ -368,7 +350,7 @@
           <h2>Agent Memory &amp; Interview Notes</h2>
           <p class="muted" style="margin-bottom:12px;">Tracks what the agent pulled from your profile and each interview round.</p>
           <div id="liveLog">
-            <div class="log-item"><strong>Ready</strong>Pick a room, drop an idea, and tap <em>Interview me</em>.</div>
+            <div class="log-item"><strong>Ready</strong>Connected to your secure Cloudflare Worker proxy.</div>
           </div>
         </div>
 
@@ -441,27 +423,9 @@
   </section>
 </main>
 
-<!-- SETTINGS MODAL -->
-<div id="settingsModal" class="modal-backdrop">
-  <div class="modal">
-    <div class="eyebrow">BYO Key · Zero Monthly Cost</div>
-    <h2>API &amp; Mode Settings</h2>
-    <p class="muted">Store a free Google AI Studio (Gemini) API key locally in this browser, or leave blank to use Demo Mode.</p>
-    <label for="apiKeyInput">Gemini API Key</label>
-    <input type="password" id="apiKeyInput" placeholder="AIza..." />
-    <label style="display:flex; align-items:center; gap:8px; cursor:pointer; margin-top:12px;">
-      <input type="checkbox" id="demoToggle" style="width:auto;" />
-      <span>Force Demo Mode (mock interview without API calls)</span>
-    </label>
-    <div class="row" style="margin-top:16px;">
-      <button class="btn" onclick="saveSettings()">Save</button>
-      <button class="btn secondary" onclick="closeSettings()">Close</button>
-    </div>
-  </div>
-</div>
-
 <script>
-  const STORAGE_KEY = "personal_script_room_v1";
+  const WORKER_URL = "https://script-room-proxy.moneyfvk.workers.dev";
+  const STORAGE_KEY = "personal_script_room_v2";
 
   const SYSTEM_PROMPTS = {
     reach: "You are REACH (TOF). Find ONE specific moment, before state, concrete numbers, and tension. Output strictly valid JSON.",
@@ -470,8 +434,7 @@
   };
 
   let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {
-    apiKey: "",
-    demoMode: true,
+    demoMode: false,
     profile: {
       niche: "Busy creators & builders",
       story: "Started from zero with limited time, tested short-form systems after work.",
@@ -489,11 +452,18 @@
 
   function persist() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
 
-  function switchTab(tab) {
+  function toggleDemoMode() {
+    state.demoMode = !state.demoMode;
+    persist();
+    refreshUI();
+    addLog("Mode Switched", state.demoMode ? "Demo Mode (offline mocks)" : "Worker Live (Cloudflare proxy)");
+  }
+
+  function switchTab(tab, el) {
     document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
     document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
     document.getElementById("view-" + tab).classList.add("active");
-    event.target.classList.add("active");
+    el.classList.add("active");
     if (tab === "board") renderBoard();
     if (tab === "saved") renderSaved();
   }
@@ -525,11 +495,11 @@
       <strong>Persona:</strong> ${state.profile.persona}<br/>
       <strong>Offer:</strong> ${state.profile.offer}
     `;
-    const ind = document.getElementById("modeIndicator");
-    if (state.demoMode || !state.apiKey) {
-      ind.textContent = "DEMO MODE"; ind.className = "badge keep";
+    const btn = document.getElementById("modeToggleBtn");
+    if (state.demoMode) {
+      btn.textContent = "DEMO MODE"; btn.className = "badge keep";
     } else {
-      ind.textContent = "GEMINI LIVE"; ind.className = "badge fix";
+      btn.textContent = "WORKER LIVE"; btn.className = "badge fix";
     }
   }
 
@@ -544,18 +514,6 @@
       teach: document.getElementById("pTeach").value
     };
     persist(); refreshUI(); addLog("Profile Updated", "Your voice and persona rules are saved locally.");
-  }
-
-  function openSettings() {
-    document.getElementById("apiKeyInput").value = state.apiKey;
-    document.getElementById("demoToggle").checked = state.demoMode;
-    document.getElementById("settingsModal").classList.add("open");
-  }
-  function closeSettings() { document.getElementById("settingsModal").classList.remove("open"); }
-  function saveSettings() {
-    state.apiKey = document.getElementById("apiKeyInput").value.trim();
-    state.demoMode = document.getElementById("demoToggle").checked;
-    persist(); refreshUI(); closeSettings();
   }
 
   function exportData() {
@@ -604,25 +562,25 @@
     runTurn(true);
   }
 
-  async function callGemini(promptText) {
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.apiKey)}`;
-    const res = await fetch(url, {
+  async function callWorker(promptText) {
+    const res = await fetch(WORKER_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: promptText }] }],
-        generationConfig: { responseMimeType: "application/json" }
-      })
+      body: JSON.stringify({ prompt: promptText })
     });
+    if (!res.ok) {
+      throw new Error(`Worker HTTP ${res.status}`);
+    }
     const data = await res.json();
+    if (data.error) throw new Error(data.error.message || JSON.stringify(data.error));
     const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
     return JSON.parse(raw);
   }
 
   async function runTurn(forceWrite = false) {
-    const useDemo = state.demoMode || !state.apiKey;
-    if (!useDemo) {
+    if (!state.demoMode) {
       try {
+        addLog("Thinking...", `Calling Cloudflare Worker (${forceWrite ? "writing script" : "round " + session.round})`);
         const prompt = `${SYSTEM_PROMPTS[activeRoom]}
 Profile: ${JSON.stringify(state.profile)}
 Language: ${session.language}
@@ -632,15 +590,15 @@ Round: ${session.round} of ${session.maxRounds}. force_write=${forceWrite}.
 Answers so far: ${JSON.stringify(session.answers)}
 If round <= maxRounds and not force_write, return JSON: {"phase":"interview","question":"...","options":["...","...","..."]}.
 Otherwise return JSON: {"phase":"script","title":"...","text_hook":"...","spoken_hook":"...","visual_hook":"...","follow_up":"...","value":"...","closing":"...","cta":"...","shot_list":[{"beat":"...","framing":"...","action":"..."}],"edit_guide":"...","check_flags":["..."]}.`;
-        const parsed = await callGemini(prompt);
+        const parsed = await callWorker(prompt);
         if (parsed.phase === "interview") return renderQuestion(parsed);
         return renderScript(parsed);
       } catch (err) {
-        addLog("API Error (falling back to Demo)", err.message);
+        addLog("Worker Error (showing Demo fallback)", err.message);
       }
     }
 
-    // DEMO MODE FALLBACK
+    // DEMO MODE / FALLBACK
     if (!forceWrite && session.round <= session.maxRounds) {
       const demoQs = [
         { q: "When did this exact moment happen?", opts: ["Tuesday 6 AM before work", "After a 10-hour shift at my desk", "Right before paying bills"] },
