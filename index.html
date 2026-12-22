@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Script Room</title>
+  <style>
+    :root {
+      --bg: #0e0e10;
+      --surface: #16161a;
+      --surface-2: #1f1f24;
+      --border: #2a2a32;
+      --text: #f4f4f6;
+      --muted: #9a9aa6;
+      --accent: #f26b3a;
+      --accent-soft: rgba(242, 107, 58, 0.14);
+      --green: #3ddc97;
+      --green-soft: rgba(61, 220, 151, 0.14);
+      --radius: 12px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(14, 14, 16, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand { font-weight: 800; letter-spacing: -0.02em; font-size: 16px; }
+    .brand span { color: var(--accent); }
+
+    nav { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .nav-btn.active, .nav-btn:hover {
+      color: var(--text);
+      background: var(--surface-2);
+      border-color: var(--border);
+    }
+
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { filter: brightness(1.08); }
+    .btn.secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn.ghost {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .btn.small { padding: 6px 10px; font-size: 12px; }
+
+    main { max-width: 1120px; margin: 0 auto; padding: 24px 20px 60px; }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .grid-2 { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 20px; }
+    @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    h1 { font-size: 24px; letter-spacing: -0.02em; margin-bottom: 6px; }
+    h2 { font-size: 17px; margin-bottom: 8px; }
+    p.muted { color: var(--muted); font-size: 13px; }
+
+    label { display: block; font-size: 12px; color: var(--muted); margin: 12px 0 4px; font-weight: 600; }
+    input[type="text"], input[type="password"], textarea, select {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13px;
+    }
+    textarea { min-height: 82px; resize: vertical; }
+
+    .rooms { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+    .room-pill {
+      flex: 1;
+      min-width: 130px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 10px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .room-pill strong { display: block; color: var(--text); font-size: 14px; }
+    .room-pill span { font-size: 11px; }
+    .room-pill.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .row > * { flex: 1; min-width: 120px; }
+
+    .option-list { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+    .option-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 14px;
+      border-radius: 8px;
+      text-align: left;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .option-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+    .log-item {
+      border-left: 2px solid var(--accent);
+      padding-left: 10px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .log-item strong { color: var(--text); display: block; }
+
+    .badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 3px 7px;
+      border-radius: 999px;
+      letter-spacing: 0.05em;
+    }
+    .badge.fix { background: var(--accent-soft); color: var(--accent); }
+    .badge.keep { background: var(--green-soft); color: var(--green); }
+
+    .script-block {
+      border-top: 1px solid var(--border);
+      padding: 10px 0;
+    }
+    .script-block:first-child { border-top: none; }
+    .script-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+    .check-flag {
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12px; }
+    th, td {
+      border-bottom: 1px solid var(--border);
+      padding: 8px 6px;
+      text-align: left;
+    }
+    th { color: var(--muted); font-weight: 600; }
+
+    .board {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 860px) { .board { grid-template-columns: 1fr 1fr; } }
+    .col {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      min-height: 220px;
+    }
+    .col h3 {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .board-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+    .board-card strong { display: block; margin-bottom: 4px; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      width: 100%;
+      max-width: 460px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">Personal <span>Script Room</span></div>
+  <nav>
+    <button class="nav-btn active" onclick="switchTab('studio')">Script Studio</button>
+    <button class="nav-btn" onclick="switchTab('profile')">Profile &amp; Teach</button>
+    <button class="nav-btn" onclick="switchTab('board')">Content Board</button>
+    <button class="nav-btn" onclick="switchTab('saved')">Saved Scripts</button>
+  </nav>
+  <div class="row" style="flex:0; gap:8px;">
+    <span id="modeIndicator" class="badge keep">DEMO MODE</span>
+    <button class="btn secondary small" onclick="openSettings()">API / Settings</button>
+  </div>
+</header>
+
+<main>
+  <!-- SCRIPT STUDIO -->
+  <section id="view-studio" class="view active">
+    <div class="grid-2">
+      <div>
+        <div class="card">
+          <div class="eyebrow">Interviews you first, then writes</div>
+          <h1>Drop an idea. Get a script na tunog ikaw.</h1>
+
+          <div class="rooms" style="margin-top:14px;">
+            <button class="room-pill active" data-room="reach" onclick="selectRoom('reach')">
+              <strong>Reach</strong>
+              <span>TOF · Story &amp; Discovery</span>
+            </button>
+            <button class="room-pill" data-room="trust" onclick="selectRoom('trust')">
+              <strong>Trust</strong>
+              <span>MOF · Teaching &amp; Proof</span>
+            </button>
+            <button class="room-pill" data-room="affiliate" onclick="selectRoom('affiliate')">
+              <strong>Affiliate</strong>
+              <span>BOF · Product Sales</span>
+            </button>
+          </div>
+
+          <label for="ideaInput">Video idea (one line is enough)</label>
+          <textarea id="ideaInput" placeholder="e.g. Lagi akong nagqu-quit sa workout by week 2..."></textarea>
+
+          <div id="affiliateExtra" style="display:none;">
+            <label for="productDetails">Product details / label text (for honest-only claims)</label>
+            <textarea id="productDetails" placeholder="Paste product specs, key ingredients, or label notes here. Any missing info will be tagged [check]."></textarea>
+          </div>
+
+          <div class="row" style="margin-top:10px;">
+            <div>
+              <label for="langSelect">Language</label>
+              <select id="langSelect">
+                <option value="taglish">Taglish</option>
+                <option value="english">English</option>
+                <option value="filipino">Filipino</option>
+              </select>
+            </div>
+            <div>
+              <label for="modeSelect">Interview Depth</label>
+              <select id="modeSelect">
+                <option value="3">Quick Mode (3 rounds)</option>
+                <option value="6">Deep Mode (6 rounds)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row" style="margin-top:14px;">
+            <button class="btn" onclick="startInterview()">Interview me</button>
+            <button class="btn secondary" onclick="skipToScript()">Write scripts (no interview)</button>
+          </div>
+        </div>
+
+        <!-- INTERVIEW BOX -->
+        <div id="interviewCard" class="card" style="display:none;">
+          <div class="eyebrow" id="roundLabel">Round 1 of 3</div>
+          <h2 id="questionText">Question goes here...</h2>
+          <div id="optionsContainer" class="option-list"></div>
+          <div class="row" style="margin-top:10px;">
+            <input type="text" id="customAnswer" placeholder="Or type your own answer..." />
+            <button class="btn secondary" style="flex:0;" onclick="submitCustomAnswer()">Send</button>
+          </div>
+        </div>
+
+        <!-- SCRIPT OUTPUT -->
+        <div id="scriptCard" class="card" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+            <div>
+              <div class="eyebrow" id="scriptMeta">READY ✓</div>
+              <h2 id="scriptTitle">Generated Script</h2>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn small secondary" onclick="copyMarkdown()">Copy .md</button>
+              <button class="btn small secondary" onclick="downloadMarkdown()">Download .md</button>
+              <button class="btn small" onclick="saveCurrentScript()">Save &amp; Send to Board</button>
+            </div>
+          </div>
+          <div id="scriptBody"></div>
+        </div>
+      </div>
+
+      <!-- LIVE LOG SIDEBAR -->
+      <div>
+        <div class="card">
+          <div class="eyebrow">Live Log</div>
+          <h2>Agent Memory &amp; Interview Notes</h2>
+          <p class="muted" style="margin-bottom:12px;">Tracks what the agent pulled from your profile and each interview round.</p>
+          <div id="liveLog">
+            <div class="log-item"><strong>Ready</strong>Pick a room, drop an idea, and tap <em>Interview me</em>.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="eyebrow">Active Profile Snapshot</div>
+          <div id="profileSnapshot" class="muted" style="font-size:12px;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROFILE & TEACH -->
+  <section id="view-profile" class="view">
+    <div class="card">
+      <div class="eyebrow">One-Time Setup</div>
+      <h1>My Profile &amp; Teach Rules</h1>
+      <p class="muted">Saved only in this browser's localStorage and injected into every prompt.</p>
+
+      <label>Creator Name / Niche</label>
+      <input type="text" id="pNiche" placeholder="e.g. Kuya Van · Tech, coffee & everyday productivity" />
+
+      <label>Personal Story &amp; Real Numbers</label>
+      <textarea id="pStory" placeholder="Your background, struggles, proof numbers, timeframes..."></textarea>
+
+      <label>Tone &amp; Language Rules</label>
+      <textarea id="pTone" placeholder="e.g. Direct, conversational, never say 'Hey guys' or robotic intro lines."></textarea>
+
+      <label>Target Persona (Dream Follower / Ideal Client / Buyer Profile)</label>
+      <textarea id="pPersona" placeholder="Who is every video for? What words do they use? What's their core tension?"></textarea>
+
+      <label>Offer / Lead Magnet CTA</label>
+      <input type="text" id="pOffer" placeholder="e.g. Comment GUIDE for my free checklist" />
+
+      <label>Sample Scripts (2–3 old scripts so it matches your voice)</label>
+      <textarea id="pSamples" style="min-height:110px;" placeholder="Paste 2–3 scripts that sound like you..."></textarea>
+
+      <label>Teach Rules (notes from analytics &amp; winners)</label>
+      <textarea id="pTeach" placeholder="Rules learned from your posted videos..."></textarea>
+
+      <div class="row" style="margin-top:14px;">
+        <button class="btn" onclick="saveProfile()">Save Profile</button>
+        <button class="btn secondary" onclick="exportData()">Export JSON Backup</button>
+        <button class="btn ghost" onclick="resetAll()">Reset Demo Data</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENT BOARD -->
+  <section id="view-board" class="view">
+    <div style="margin-bottom:14px;">
+      <div class="eyebrow">Pipeline</div>
+      <h1>Content Board</h1>
+    </div>
+    <div class="board">
+      <div class="col"><h3>Idea</h3><div id="col-idea"></div></div>
+      <div class="col"><h3>Drafted</h3><div id="col-drafted"></div></div>
+      <div class="col"><h3>Filmed</h3><div id="col-filmed"></div></div>
+      <div class="col"><h3>Posted</h3><div id="col-posted"></div></div>
+    </div>
+  </section>
+
+  <!-- SAVED SCRIPTS -->
+  <section id="view-saved" class="view">
+    <div class="card">
+      <div class="eyebrow">Library</div>
+      <h1>Saved Scripts</h1>
+      <input type="text" id="searchSaved" placeholder="Search saved scripts..." oninput="renderSaved()" style="margin:10px 0 14px;" />
+      <div id="savedList"></div>
+    </div>
+  </section>
+</main>
+
+<!-- SETTINGS MODAL -->
+<div id="settingsModal" class="modal-backdrop">
+  <div class="modal">
+    <div class="eyebrow">BYO Key · Zero Monthly Cost</div>
+    <h2>API &amp; Mode Settings</h2>
+    <p class="muted">Store a free Google AI Studio (Gemini) API key locally in this browser, or leave blank to use Demo Mode.</p>
+    <label for="apiKeyInput">Gemini API Key</label>
+    <input type="password" id="apiKeyInput" placeholder="AIza..." />
+    <label style="display:flex; align-items:center; gap:8px; cursor:pointer; margin-top:12px;">
+      <input type="checkbox" id="demoToggle" style="width:auto;" />
+      <span>Force Demo Mode (mock interview without API calls)</span>
+    </label>
+    <div class="row" style="margin-top:16px;">
+      <button class="btn" onclick="saveSettings()">Save</button>
+      <button class="btn secondary" onclick="closeSettings()">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const STORAGE_KEY = "personal_script_room_v1";
+
+  const SYSTEM_PROMPTS = {
+    reach: "You are REACH (TOF). Find ONE specific moment, before state, concrete numbers, and tension. Output strictly valid JSON.",
+    trust: "You are TRUST (MOF). Teach ONE repeatable method with proof and a clear bridge to the creator's offer/lead magnet. Output strictly valid JSON.",
+    affiliate: "You are AFFILIATE (BOF). Use only provided product details. Never invent prices/results; mark unverified claims with [check]. Output strictly valid JSON."
+  };
+
+  let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {
+    apiKey: "",
+    demoMode: true,
+    profile: {
+      niche: "Busy creators & builders",
+      story: "Started from zero with limited time, tested short-form systems after work.",
+      tone: "Taglish, direct, practical, zero fluff. Never say 'Hey guys'.",
+      persona: "Creators who stare at a blank page and quit by week 2.",
+      offer: "Comment SCRIPT for the free template.",
+      samples: "",
+      teach: "Open directly on the moment. Keep hooks under 12 words."
+    },
+    scripts: []
+  };
+
+  let activeRoom = "reach";
+  let session = { round: 0, maxRounds: 3, idea: "", language: "taglish", answers: [], currentScript: null };
+
+  function persist() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+
+  function switchTab(tab) {
+    document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+    document.getElementById("view-" + tab).classList.add("active");
+    event.target.classList.add("active");
+    if (tab === "board") renderBoard();
+    if (tab === "saved") renderSaved();
+  }
+
+  function selectRoom(room) {
+    activeRoom = room;
+    document.querySelectorAll(".room-pill").forEach(p => p.classList.toggle("active", p.dataset.room === room));
+    document.getElementById("affiliateExtra").style.display = room === "affiliate" ? "block" : "none";
+  }
+
+  function addLog(title, text) {
+    const el = document.getElementById("liveLog");
+    const div = document.createElement("div");
+    div.className = "log-item";
+    div.innerHTML = `<strong>${title}</strong>${text}`;
+    el.prepend(div);
+  }
+
+  function refreshUI() {
+    document.getElementById("pNiche").value = state.profile.niche;
+    document.getElementById("pStory").value = state.profile.story;
+    document.getElementById("pTone").value = state.profile.tone;
+    document.getElementById("pPersona").value = state.profile.persona;
+    document.getElementById("pOffer").value = state.profile.offer;
+    document.getElementById("pSamples").value = state.profile.samples;
+    document.getElementById("pTeach").value = state.profile.teach;
+    document.getElementById("profileSnapshot").innerHTML = `
+      <strong>Niche:</strong> ${state.profile.niche}<br/>
+      <strong>Persona:</strong> ${state.profile.persona}<br/>
+      <strong>Offer:</strong> ${state.profile.offer}
+    `;
+    const ind = document.getElementById("modeIndicator");
+    if (state.demoMode || !state.apiKey) {
+      ind.textContent = "DEMO MODE"; ind.className = "badge keep";
+    } else {
+      ind.textContent = "GEMINI LIVE"; ind.className = "badge fix";
+    }
+  }
+
+  function saveProfile() {
+    state.profile = {
+      niche: document.getElementById("pNiche").value,
+      story: document.getElementById("pStory").value,
+      tone: document.getElementById("pTone").value,
+      persona: document.getElementById("pPersona").value,
+      offer: document.getElementById("pOffer").value,
+      samples: document.getElementById("pSamples").value,
+      teach: document.getElementById("pTeach").value
+    };
+    persist(); refreshUI(); addLog("Profile Updated", "Your voice and persona rules are saved locally.");
+  }
+
+  function openSettings() {
+    document.getElementById("apiKeyInput").value = state.apiKey;
+    document.getElementById("demoToggle").checked = state.demoMode;
+    document.getElementById("settingsModal").classList.add("open");
+  }
+  function closeSettings() { document.getElementById("settingsModal").classList.remove("open"); }
+  function saveSettings() {
+    state.apiKey = document.getElementById("apiKeyInput").value.trim();
+    state.demoMode = document.getElementById("demoToggle").checked;
+    persist(); refreshUI(); closeSettings();
+  }
+
+  function exportData() {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "personal-script-room-backup.json";
+    a.click();
+  }
+
+  function resetAll() {
+    if (!confirm("Reset all local data?")) return;
+    localStorage.removeItem(STORAGE_KEY);
+    location.reload();
+  }
+
+  function startInterview() {
+    const idea = document.getElementById("ideaInput").value.trim();
+    if (!idea) return alert("Drop a 1-line idea first!");
+    session = {
+      round: 1,
+      maxRounds: parseInt(document.getElementById("modeSelect").value, 10),
+      idea,
+      language: document.getElementById("langSelect").value,
+      answers: [],
+      currentScript: null
+    };
+    document.getElementById("scriptCard").style.display = "none";
+    document.getElementById("liveLog").innerHTML = "";
+    addLog("Session Started", `${activeRoom.toUpperCase()} · ${session.language} · ${session.maxRounds} rounds`);
+    runTurn();
+  }
+
+  function skipToScript() {
+    const idea = document.getElementById("ideaInput").value.trim();
+    if (!idea) return alert("Drop a 1-line idea first!");
+    session = {
+      round: 99,
+      maxRounds: parseInt(document.getElementById("modeSelect").value, 10),
+      idea,
+      language: document.getElementById("langSelect").value,
+      answers: [],
+      currentScript: null
+    };
+    document.getElementById("interviewCard").style.display = "none";
+    runTurn(true);
+  }
+
+  async function callGemini(promptText) {
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.apiKey)}`;
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: promptText }] }],
+        generationConfig: { responseMimeType: "application/json" }
+      })
+    });
+    const data = await res.json();
+    const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
+    return JSON.parse(raw);
+  }
+
+  async function runTurn(forceWrite = false) {
+    const useDemo = state.demoMode || !state.apiKey;
+    if (!useDemo) {
+      try {
+        const prompt = `${SYSTEM_PROMPTS[activeRoom]}
+Profile: ${JSON.stringify(state.profile)}
+Language: ${session.language}
+Idea: ${session.idea}
+Product details: ${document.getElementById("productDetails").value}
+Round: ${session.round} of ${session.maxRounds}. force_write=${forceWrite}.
+Answers so far: ${JSON.stringify(session.answers)}
+If round <= maxRounds and not force_write, return JSON: {"phase":"interview","question":"...","options":["...","...","..."]}.
+Otherwise return JSON: {"phase":"script","title":"...","text_hook":"...","spoken_hook":"...","visual_hook":"...","follow_up":"...","value":"...","closing":"...","cta":"...","shot_list":[{"beat":"...","framing":"...","action":"..."}],"edit_guide":"...","check_flags":["..."]}.`;
+        const parsed = await callGemini(prompt);
+        if (parsed.phase === "interview") return renderQuestion(parsed);
+        return renderScript(parsed);
+      } catch (err) {
+        addLog("API Error (falling back to Demo)", err.message);
+      }
+    }
+
+    // DEMO MODE FALLBACK
+    if (!forceWrite && session.round <= session.maxRounds) {
+      const demoQs = [
+        { q: "When did this exact moment happen?", opts: ["Tuesday 6 AM before work", "After a 10-hour shift at my desk", "Right before paying bills"] },
+        { q: "What numbers or proof back this up?", opts: ["Tried 3 times, quit in 14 days", "Spent 2 hours, got 3 lines done", "No numbers yet — mark [check]"] },
+        { q: "What's the honest lesson for your viewer?", opts: ["It's the system, not discipline", "Start with 10 minutes, not 1 hour", "Stop copying generic templates"] }
+      ];
+      const pick = demoQs[(session.round - 1) % demoQs.length];
+      renderQuestion({ question: pick.q, options: pick.opts });
+    } else {
+      const moment = session.answers[0]?.a || "Week 2, Tuesday 6 AM";
+      const num = session.answers[1]?.a || "[check] add your exact number";
+      renderScript({
+        title: session.idea.slice(0, 48),
+        text_hook: "Hindi ikaw ang problema.",
+        spoken_hook: `Kung na-stuck ka sa "${session.idea}", hindi ikaw ang problema.`,
+        visual_hook: "Close-up of your desk / setup right before you start.",
+        follow_up: `Real talk: nangyari rin 'to sa akin — ${moment}. Numbers ko nun: ${num}.`,
+        value: "Nag-adjust ako ng system imbes na maghanap ng motivation. Isa lang per video, klaro agad.",
+        closing: "Kaya kung nagre-restart ka na naman, baguhin mo lang yung unang step.",
+        cta: state.profile.offer || "Comment GUIDE para sa free template.",
+        shot_list: [
+          { beat: "Hook (0–3s)", framing: "Close-up", action: "Eye contact, text hook on screen" },
+          { beat: "Follow-up (3–15s)", framing: "Medium", action: "Show the real setup/proof" },
+          { beat: "Value + CTA", framing: "Medium", action: "Deliver 1 clear takeaway + point to caption" }
+        ],
+        edit_guide: "CapCut: Cut all dead air, bold captions on every spoken line, confirm any [check] markers before posting.",
+        check_flags: ["Confirm your exact numbers/timeframe before filming."]
+      });
+    }
+  }
+
+  function renderQuestion(data) {
+    document.getElementById("interviewCard").style.display = "block";
+    document.getElementById("roundLabel").textContent = `Round ${session.round} of ${session.maxRounds}`;
+    document.getElementById("questionText").textContent = data.question;
+    const container = document.getElementById("optionsContainer");
+    container.innerHTML = "";
+    (data.options || []).forEach(opt => {
+      const btn = document.createElement("button");
+      btn.className = "option-btn";
+      btn.textContent = opt;
+      btn.onclick = () => advanceAnswer(data.question, opt);
+      container.appendChild(btn);
+    });
+  }
+
+  function submitCustomAnswer() {
+    const val = document.getElementById("customAnswer").value.trim();
+    if (!val) return;
+    document.getElementById("customAnswer").value = "";
+    advanceAnswer(document.getElementById("questionText").textContent, val);
+  }
+
+  function advanceAnswer(q, a) {
+    session.answers.push({ q, a });
+    addLog(`Round ${session.round}`, a);
+    session.round++;
+    runTurn(session.round > session.maxRounds);
+  }
+
+  function highlightCheck(str) {
+    return (str || "").replace(/\[check\]/gi, `<span class="check-flag">[check]</span>`);
+  }
+
+  function renderScript(s) {
+    session.currentScript = { ...s, id: Date.now(), room: activeRoom, language: session.language, status: "idea" };
+    document.getElementById("interviewCard").style.display = "none";
+    document.getElementById("scriptCard").style.display = "block";
+    document.getElementById("scriptMeta").textContent = `${activeRoom.toUpperCase()} · ${session.language.toUpperCase()} · READY ✓`;
+    document.getElementById("scriptTitle").textContent = s.title;
+
+    const shots = (s.shot_list || []).map(x => `<tr><td>${x.beat}</td><td>${x.framing}</td><td>${x.action}</td></tr>`).join("");
+    const flags = (s.check_flags || []).map(f => `<span class="badge fix">${f}</span>`).join(" ");
+
+    document.getElementById("scriptBody").innerHTML = `
+      <div class="script-block"><div class="script-label">Text Hook</div>${highlightCheck(s.text_hook)}</div>
+      <div class="script-block"><div class="script-label">Spoken Hook</div>${highlightCheck(s.spoken_hook)}</div>
+      <div class="script-block"><div class="script-label">Visual Hook</div>${highlightCheck(s.visual_hook)}</div>
+      <div class="script-block"><div class="script-label">Follow Up</div>${highlightCheck(s.follow_up)}</div>
+      <div class="script-block"><div class="script-label">Core Value</div>${highlightCheck(s.value)}</div>
+      <div class="script-block"><div class="script-label">Closing</div>${highlightCheck(s.closing)}</div>
+      <div class="script-block"><div class="script-label">CTA</div>${highlightCheck(s.cta)}</div>
+      <div class="script-block"><div class="script-label">Shot List</div><table><tr><th>Beat</th><th>Framing</th><th>Action</th></tr>${shots}</table></div>
+      <div class="script-block"><div class="script-label">Editing Guide</div>${s.edit_guide || ""}</div>
+      <div class="script-block"><div class="script-label">[check] Flags</div>${flags || '<span class="badge keep">No unverified lines</span>'}</div>
+    `;
+    addLog("Script Ready", s.title);
+  }
+
+  function toMarkdown(s) {
+    return `# ${s.title}\n\n- **Text Hook:** ${s.text_hook}\n- **Spoken Hook:** ${s.spoken_hook}\n- **Visual Hook:** ${s.visual_hook}\n\n## Follow Up\n${s.follow_up}\n\n## Value\n${s.value}\n\n## Closing\n${s.closing}\n\n## CTA\n${s.cta}\n\n## Editing Guide\n${s.edit_guide}\n`;
+  }
+
+  function copyMarkdown() {
+    if (!session.currentScript) return;
+    navigator.clipboard.writeText(toMarkdown(session.currentScript));
+    addLog("Copied", "Script copied as Markdown.");
+  }
+
+  function downloadMarkdown() {
+    if (!session.currentScript) return;
+    const blob = new Blob([toMarkdown(session.currentScript)], { type: "text/markdown" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `${session.currentScript.title.replace(/[^a-z0-9]/gi, "-").toLowerCase()}.md`;
+    a.click();
+  }
+
+  function saveCurrentScript() {
+    if (!session.currentScript) return;
+    state.scripts.unshift(session.currentScript);
+    persist();
+    addLog("Saved", "Added to Saved Scripts and Content Board.");
+    alert("Saved to Library & Content Board!");
+  }
+
+  function moveStatus(id, status) {
+    const item = state.scripts.find(x => x.id === id);
+    if (item) { item.status = status; persist(); renderBoard(); }
+  }
+
+  function renderBoard() {
+    ["idea", "drafted", "filmed", "posted"].forEach(col => {
+      const container = document.getElementById("col-" + col);
+      const items = state.scripts.filter(s => (s.status || "idea") === col);
+      container.innerHTML = items.map(s => `
+        <div class="board-card">
+          <strong>${s.title}</strong>
+          <span class="badge fix">${s.room}</span>
+          <select style="margin-top:8px; padding:4px;" onchange="moveStatus(${s.id}, this.value)">
+            <option value="idea" ${col==="idea"?"selected":""}>Idea</option>
+            <option value="drafted" ${col==="drafted"?"selected":""}>Drafted</option>
+            <option value="filmed" ${col==="filmed"?"selected":""}>Filmed</option>
+            <option value="posted" ${col==="posted"?"selected":""}>Posted</option>
+          </select>
+        </div>
+      `).join("") || `<p class="muted" style="font-size:11px;">Empty</p>`;
+    });
+  }
+
+  function renderSaved() {
+    const q = (document.getElementById("searchSaved").value || "").toLowerCase();
+    const list = state.scripts.filter(s => (s.title + " " + s.spoken_hook).toLowerCase().includes(q));
+    document.getElementById("savedList").innerHTML = list.map(s => `
+      <div class="script-block" style="display:flex; justify-content:space-between; gap:10px; align-items:center;">
+        <div>
+          <strong>${s.title}</strong><br/>
+          <span class="muted" style="font-size:12px;">${s.room.toUpperCase()} · ${s.language} · ${s.spoken_hook}</span>
+        </div>
+        <button class="btn ghost small" onclick="deleteScript(${s.id})">Delete</button>
+      </div>
+    `).join("") || `<p class="muted">No saved scripts yet.</p>`;
+  }
+
+  function deleteScript(id) {
+    state.scripts = state.scripts.filter(s => s.id !== id);
+    persist(); renderSaved();
+  }
+
+  refreshUI();
+</script>
+</body>
+</html>
