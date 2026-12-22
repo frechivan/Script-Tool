@@ -87,11 +87,11 @@
     }
     .btn.small { padding: 6px 10px; font-size: 12px; }
 
-    main { max-width: 1120px; margin: 0 auto; padding: 24px 20px 60px; }
+    main { max-width: 1140px; margin: 0 auto; padding: 24px 20px 60px; }
     .view { display: none; }
     .view.active { display: block; }
 
-    .grid-2 { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 20px; }
+    .grid-2 { display: grid; grid-template-columns: 1.28fr 0.72fr; gap: 20px; }
     @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
 
     .card {
@@ -113,7 +113,7 @@
     h2 { font-size: 17px; margin-bottom: 8px; }
     p.muted { color: var(--muted); font-size: 13px; }
 
-    label { display: block; font-size: 12px; color: var(--muted); margin: 12px 0 4px; font-weight: 600; }
+    label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 4px; font-weight: 600; }
     input[type="text"], textarea, select {
       width: 100%;
       background: var(--surface-2);
@@ -124,7 +124,7 @@
       font-family: inherit;
       font-size: 13px;
     }
-    textarea { min-height: 82px; resize: vertical; }
+    textarea { min-height: 78px; resize: vertical; }
 
     .rooms { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
     .room-pill {
@@ -146,7 +146,7 @@
     }
 
     .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-    .row > * { flex: 1; min-width: 120px; }
+    .row > * { flex: 1; min-width: 130px; }
 
     .option-list { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
     .option-btn {
@@ -221,12 +221,31 @@
       margin-bottom: 6px;
       font-size: 12.5px;
     }
+    .qa-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      font-size: 12px;
+    }
+    .qa-box label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+      margin: 5px 0;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .qa-box input[type="checkbox"] { width: auto; }
 
     table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12px; }
     th, td {
       border-bottom: 1px solid var(--border);
       padding: 8px 6px;
       text-align: left;
+      vertical-align: top;
     }
     th { color: var(--muted); font-weight: 600; }
 
@@ -322,16 +341,16 @@
             </button>
             <button class="room-pill" data-room="affiliate" onclick="selectRoom('affiliate')">
               <strong>Affiliate</strong>
-              <span>BOF · SEO &amp; Sales</span>
+              <span>BOF · TikTok Shop &amp; SEO</span>
             </button>
           </div>
 
           <label for="ideaInput">Video idea (one line is enough)</label>
-          <textarea id="ideaInput" placeholder="e.g. Lagi akong nagqu-quit sa workout by week 2..."></textarea>
+          <textarea id="ideaInput" placeholder="e.g. Safe-edge manual can opener for quick breakfast prep..."></textarea>
 
-          <!-- AFFILIATE SEO & CONVERSION STRIP -->
+          <!-- TIKTOK AFFILIATE BRIEF STRIP -->
           <div id="affiliateExtra" style="display:none; margin-top:8px; padding:12px; background:var(--surface-2); border:1px solid var(--border); border-radius:10px;">
-            <div class="eyebrow" style="margin-bottom:4px;">Affiliate SEO &amp; Conversion Inputs</div>
+            <div class="eyebrow" style="margin-bottom:4px;">TikTok Shop Brief &amp; Compliance</div>
             <div class="row">
               <div>
                 <label for="affPlatform">Target Platform</label>
@@ -343,22 +362,41 @@
                 </select>
               </div>
               <div>
-                <label for="affKeyword">Primary SEO Keyword</label>
-                <input type="text" id="affKeyword" placeholder="e.g. safe edge can opener Philippines" />
+                <label for="affLength">Target Length</label>
+                <select id="affLength">
+                  <option value="15-25s">15–25s (Impulse Demo)</option>
+                  <option value="30-45s" selected>30–45s (Demo + Objection)</option>
+                  <option value="60s">60s (Comparison / Teardown)</option>
+                </select>
+              </div>
+              <div>
+                <label for="affProof">Proof Type</label>
+                <select id="affProof">
+                  <option value="In-hand demo">In-hand demo</option>
+                  <option value="Before/After">Before / After</option>
+                  <option value="Comment reply">Comment reply</option>
+                  <option value="Split comparison">Split comparison</option>
+                </select>
               </div>
             </div>
             <div class="row">
               <div>
+                <label for="affKeyword">Primary SEO Keyword</label>
+                <input type="text" id="affKeyword" placeholder="e.g. safe edge can opener Philippines" />
+              </div>
+              <div>
                 <label for="affPrice">Price / Voucher / COD Note</label>
-                <input type="text" id="affPrice" placeholder="e.g. under ₱199, free shipping, COD" />
+                <input type="text" id="affPrice" placeholder="e.g. under ₱199, voucher, COD" />
               </div>
               <div>
                 <label for="affObjection">Main Buyer Objection</label>
                 <input type="text" id="affObjection" placeholder="e.g. baka mapurol agad o mahirap linisin" />
               </div>
             </div>
+            <label for="affDonts">Don'ts / Forbidden Claims (no hype, no fake guarantees)</label>
+            <input type="text" id="affDonts" placeholder="e.g. no 'link in bio', no medical claims, no fake countdown" />
             <label for="productDetails">Product details / label text (honest-only claims)</label>
-            <textarea id="productDetails" placeholder="Paste product specs, key ingredients, or label notes. Missing info will be tagged [check]."></textarea>
+            <textarea id="productDetails" placeholder="Paste verified specs, materials, dimensions, or label notes. Missing info will be tagged [check]."></textarea>
           </div>
 
           <div class="row" style="margin-top:10px;">
@@ -409,6 +447,13 @@
             </div>
           </div>
           <div id="scriptBody"></div>
+          <div class="qa-box" id="shopQaBox" style="display:none;">
+            <div class="script-label">Pre-Publish Shop QA Checklist</div>
+            <label><input type="checkbox" class="qa-check" /> Paid partnership / affiliate disclosure toggle enabled</label>
+            <label><input type="checkbox" class="qa-check" /> All [check] claims, prices, and voucher terms verified</label>
+            <label><input type="checkbox" class="qa-check" /> Seller rating, stock, and COD/return rules checked</label>
+            <label><input type="checkbox" class="qa-check" /> Captions stay inside safe zone (clear of bottom cart UI)</label>
+          </div>
         </div>
       </div>
 
@@ -436,10 +481,8 @@
       <div class="eyebrow">Selective Line Fixes</div>
       <h1>Review My Script</h1>
       <p class="muted">Paste a rough draft. Keeps what already sounds like you (<strong>KEEP</strong>) and only flags lines that hurt retention or sound generic (<strong>FIX</strong>).</p>
-
       <label for="reviewInput">Your draft script</label>
       <textarea id="reviewInput" style="min-height:130px;" placeholder="Paste your draft script here..."></textarea>
-
       <div class="row" style="margin-top:10px;">
         <div>
           <label for="reviewLang">Language</label>
@@ -477,10 +520,8 @@
       <div class="eyebrow">Idea Engine · 1 → 10</div>
       <h1>Idea Variations</h1>
       <p class="muted">Turn one topic into 10 distinct short-form formats. Hit <strong>Refresh / More Ideas</strong> to force brand-new, sharper angles without repeating old ones.</p>
-
       <label for="varInput">Base idea or topic</label>
       <input type="text" id="varInput" placeholder="e.g. Budget coffee setup at home" />
-
       <div class="row" style="margin-top:10px;">
         <div>
           <label for="varLang">Language</label>
@@ -496,7 +537,6 @@
         </div>
       </div>
     </div>
-
     <div id="varOutput" style="display:none;">
       <div id="varGrid" class="var-grid"></div>
     </div>
@@ -508,28 +548,20 @@
       <div class="eyebrow">One-Time Setup</div>
       <h1>My Profile &amp; Teach Rules</h1>
       <p class="muted">Saved only in this browser's localStorage and injected into every prompt.</p>
-
       <label>Creator Name / Niche</label>
-      <input type="text" id="pNiche" placeholder="e.g. Kuya Van · Tech, coffee & everyday productivity" />
-
+      <input type="text" id="pNiche" />
       <label>Personal Story &amp; Real Numbers</label>
-      <textarea id="pStory" placeholder="Your background, struggles, proof numbers, timeframes..."></textarea>
-
+      <textarea id="pStory"></textarea>
       <label>Tone &amp; Language Rules</label>
-      <textarea id="pTone" placeholder="e.g. Direct, conversational, never say 'Hey guys' or robotic intro lines."></textarea>
-
+      <textarea id="pTone"></textarea>
       <label>Target Persona (Dream Follower / Ideal Client / Buyer Profile)</label>
-      <textarea id="pPersona" placeholder="Who is every video for? What words do they use? What's their core tension?"></textarea>
-
+      <textarea id="pPersona"></textarea>
       <label>Offer / Lead Magnet CTA</label>
-      <input type="text" id="pOffer" placeholder="e.g. Comment GUIDE for my free checklist" />
-
+      <input type="text" id="pOffer" />
       <label>Sample Scripts (2–3 old scripts so it matches your voice)</label>
-      <textarea id="pSamples" style="min-height:110px;" placeholder="Paste 2–3 scripts that sound like you..."></textarea>
-
+      <textarea id="pSamples" style="min-height:110px;"></textarea>
       <label>Teach Rules (notes from analytics &amp; winners)</label>
-      <textarea id="pTeach" placeholder="Rules learned from your posted videos..."></textarea>
-
+      <textarea id="pTeach"></textarea>
       <div class="row" style="margin-top:14px;">
         <button class="btn" onclick="saveProfile()">Save Profile</button>
         <button class="btn secondary" onclick="exportData()">Export JSON Backup</button>
@@ -565,12 +597,12 @@
 
 <script>
   const WORKER_URL = "https://script-room-proxy.moneyfvk.workers.dev";
-  const STORAGE_KEY = "personal_script_room_v3";
+  const STORAGE_KEY = "personal_script_room_v4";
 
   const SYSTEM_PROMPTS = {
     reach: "You are REACH (TOF). Find ONE specific moment, before state, concrete numbers, and tension. Output strictly valid JSON.",
     trust: "You are TRUST (MOF). Teach ONE repeatable method with proof and a clear bridge to the creator's offer/lead magnet. Output strictly valid JSON.",
-    affiliate: "You are an expert Filipino AFFILIATE SEO & conversion scriptwriter (BOF). Use natural Metro Manila Taglish cadence (diskarte, sulit, walang sabit—never stiff textbook Tagalog). Optimize for search-intent keywords, high CTR hooks in seconds 0-3, demo proof, objection handling, honesty ('who should skip this'), and clear platform CTAs (yellow basket/voucher/COD). NEVER invent prices, specs, or results; mark unverified claims with [check]. Output strictly valid JSON."
+    affiliate: "You are a senior TikTok Shop affiliate scriptwriter for Filipino creators (BOF). Ban 'Hey guys', 'Welcome back', and 'link in bio' for shop scripts. Lead with a 0-1s visual move + 1-3s hook stack, then 5-beat commerce pacing (Hook Stack, Demo & Proof, Objection & Caveat, Skip-This-If Honesty, Basket CTA + Re-hook). Respect forbidden claims ('donts'). Never invent prices, specs, or results; tag unverified claims with [check]. Output strictly valid JSON."
   };
 
   let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {
@@ -628,9 +660,12 @@
   function getAffiliateContext() {
     return {
       platform: document.getElementById("affPlatform").value,
+      target_length: document.getElementById("affLength").value,
+      proof_type: document.getElementById("affProof").value,
       primary_keyword: document.getElementById("affKeyword").value.trim(),
       price_note: document.getElementById("affPrice").value.trim(),
       main_objection: document.getElementById("affObjection").value.trim(),
+      donts: document.getElementById("affDonts").value.trim(),
       product_details: document.getElementById("productDetails").value.trim()
     };
   }
@@ -649,11 +684,8 @@
       <strong>Offer:</strong> ${state.profile.offer}
     `;
     const btn = document.getElementById("modeToggleBtn");
-    if (state.demoMode) {
-      btn.textContent = "DEMO MODE"; btn.className = "badge keep";
-    } else {
-      btn.textContent = "WORKER LIVE"; btn.className = "badge fix";
-    }
+    btn.textContent = state.demoMode ? "DEMO MODE" : "WORKER LIVE";
+    btn.className = state.demoMode ? "badge keep" : "badge fix";
   }
 
   function saveProfile() {
@@ -699,15 +731,7 @@
   function startInterview() {
     const idea = document.getElementById("ideaInput").value.trim();
     if (!idea) return alert("Drop a 1-line idea first!");
-    session = {
-      round: 1,
-      maxRounds: parseInt(document.getElementById("modeSelect").value, 10),
-      idea,
-      language: document.getElementById("langSelect").value,
-      answers: [],
-      currentScript: null,
-      revision: 0
-    };
+    session = { round: 1, maxRounds: parseInt(document.getElementById("modeSelect").value, 10), idea, language: document.getElementById("langSelect").value, answers: [], currentScript: null, revision: 0 };
     document.getElementById("scriptCard").style.display = "none";
     document.getElementById("liveLog").innerHTML = "";
     addLog("Session Started", `${activeRoom.toUpperCase()} · ${session.language} · ${session.maxRounds} rounds`);
@@ -717,15 +741,7 @@
   function skipToScript() {
     const idea = document.getElementById("ideaInput").value.trim();
     if (!idea) return alert("Drop a 1-line idea first!");
-    session = {
-      round: 99,
-      maxRounds: parseInt(document.getElementById("modeSelect").value, 10),
-      idea,
-      language: document.getElementById("langSelect").value,
-      answers: [],
-      currentScript: null,
-      revision: 0
-    };
+    session = { round: 99, maxRounds: parseInt(document.getElementById("modeSelect").value, 10), idea, language: document.getElementById("langSelect").value, answers: [], currentScript: null, revision: 0 };
     document.getElementById("interviewCard").style.display = "none";
     runTurn(true, false);
   }
@@ -745,18 +761,18 @@
       try {
         addLog("Thinking...", isImprove ? `Forcing improved script (rev ${session.revision})` : `Calling Cloudflare Worker (${forceWrite ? "writing script" : "round " + session.round})`);
         const improveInstruction = isImprove && session.currentScript
-          ? `\nIMPROVE MODE (Revision #${session.revision}): Your previous script was:\n${JSON.stringify({ title: session.currentScript.title, spoken_hook: session.currentScript.spoken_hook, value: session.currentScript.value })}\nYou MUST generate a noticeably STRONGER, fresher, higher-CTR script with a completely DIFFERENT hook angle, tighter pacing, stronger visual proof, and better SEO/conversion power. Do NOT repeat the previous hook.`
+          ? `\nIMPROVE MODE (Revision #${session.revision}): Previous hook was "${session.currentScript.spoken_hook}". Output a noticeably sharper, higher-CTR, non-repeating script.`
           : "";
 
         const schemaHint = activeRoom === "affiliate"
-          ? `{"phase":"script","title":"...","text_hook":"...","spoken_hook":"...","visual_hook":"...","hook_variants":["...","...","..."],"follow_up":"...","value":"...","closing":"...","cta":"...","shot_list":[{"beat":"0-3s Hook","framing":"...","action":"..."}],"edit_guide":"...","check_flags":["..."],"seo_package":{"keywords":["..."],"caption":"...","hashtags":["#..."],"disclosure_note":"..."}}`
-          : `{"phase":"script","title":"...","text_hook":"...","spoken_hook":"...","visual_hook":"...","follow_up":"...","value":"...","closing":"...","cta":"...","shot_list":[{"beat":"...","framing":"...","action":"..."}],"edit_guide":"...","check_flags":["..."]}`;
+          ? `{"phase":"script","title":"...","frame_0_1s":"...","text_hook":"...","spoken_hook":"...","visual_hook":"...","hook_variants":[{"mechanic":"Demo|Pain|Comparison|Mistake|Review","goal":"2s stop|3s retention","line":"..."}],"demo_proof":"...","skip_if":"...","closing":"...","cta":"...","reply_script":"...","shot_list":[{"beat":"0-3s","framing":"...","action":"...","overlay_safe":"...","sfx":"..."}],"edit_guide":"...","check_flags":["..."],"seo_package":{"keywords":["..."],"caption":"...","hashtags":["#..."],"disclosure_note":"..."}}`
+          : `{"phase":"script","title":"...","text_hook":"...","spoken_hook":"...","visual_hook":"...","follow_up":"...","value":"...","closing":"...","cta":"...","shot_list":[{"beat":"...","framing":"...","action":"...","overlay_safe":"...","sfx":"..."}],"edit_guide":"...","check_flags":["..."]}`;
 
         const prompt = `${SYSTEM_PROMPTS[activeRoom]}
 Profile: ${JSON.stringify(state.profile)}
 Language: ${session.language}
 Idea: ${session.idea}
-${activeRoom === "affiliate" ? `Affiliate Context: ${JSON.stringify(aff)}` : ""}
+${activeRoom === "affiliate" ? `Affiliate Brief: ${JSON.stringify(aff)}` : ""}
 Round: ${session.round} of ${session.maxRounds}. force_write=${forceWrite}.
 Answers so far: ${JSON.stringify(session.answers)}${improveInstruction}
 If round <= maxRounds and not force_write, return JSON: {"phase":"interview","question":"...","options":["...","...","..."]}.
@@ -770,46 +786,39 @@ Otherwise return JSON: ${schemaHint}.`;
     }
 
     if (!forceWrite && session.round <= session.maxRounds) {
-      const demoQs = [
-        { q: "When did this exact moment happen?", opts: ["Tuesday 6 AM before work", "After a 10-hour shift at my desk", "Right before paying bills"] },
-        { q: "What numbers or proof back this up?", opts: ["Tried 3 times, quit in 14 days", "Spent 2 hours, got 3 lines done", "No numbers yet — mark [check]"] },
-        { q: "What's the honest lesson for your viewer?", opts: ["It's the system, not discipline", "Start with 10 minutes, not 1 hour", "Stop copying generic templates"] }
-      ];
-      const pick = demoQs[(session.round - 1) % demoQs.length];
-      renderQuestion({ question: pick.q, options: pick.opts });
+      renderQuestion({
+        question: "What proof or buyer objection should this video resolve first?",
+        options: ["Show physical demo & edge/fit", "Answer COD/voucher/price question", "Clarify who should skip this"]
+      });
     } else {
-      const moment = session.answers[0]?.a || "Week 2, Tuesday 6 AM";
-      const num = session.answers[1]?.a || "[check] add your exact number";
       renderScript({
-        title: session.idea.slice(0, 48) + (isImprove ? ` (Improved v${session.revision})` : ""),
-        text_hook: aff.primary_keyword || "Hindi ikaw ang problema.",
-        spoken_hook: isImprove
-          ? `Huwag mo bilhin 'to bago mo makita yung actual demo sa ${session.idea}.`
-          : `Kung na-stuck ka sa "${session.idea}", hindi ikaw ang problema.`,
-        visual_hook: "Close-up demo within first 2 seconds showing the actual product/result.",
+        title: `${aff.primary_keyword || session.idea} (${aff.target_length})`,
+        frame_0_1s: "Hand enters frame holding the item mid-motion; zero intro title cards.",
+        text_hook: aff.primary_keyword || "Sulit ba sa actual gamit?",
+        spoken_hook: `Kung ${aff.main_objection || "pagod ka na sa palpak na gamit"}, unahin mo munang makita 'to.`,
+        visual_hook: `${aff.proof_type} showing clear results in seconds 1-3.`,
         hook_variants: [
-          `Akala ko gimik lang 'tong ${session.idea}—hanggang ginamit ko sa umaga.`,
-          `Kung ayaw mo ng ${aff.main_objection || "sayang pera"}, ganito yung piliin mo.`,
-          `Worth it ba talaga under ${aff.price_note || "[check] price"}? Tingnan natin.`
+          { mechanic: "Demo", goal: "2s stop", line: `Ganito ko ginagamit yung ${session.idea} bago mag-almusal.` },
+          { mechanic: "Comparison", goal: "3s retention", line: `Bakit mas ok 'to kaysa sa generic na nakita ko [check]?` },
+          { mechanic: "Mistake", goal: "CTR", line: `Ito yung 1 pagkakamali kapag bumibili ng ${aff.primary_keyword || "ganitong item"}.` }
         ],
-        follow_up: `Real talk: nangyari rin 'to sa akin — ${moment}. Numbers ko nun: ${num}.`,
-        value: "Show actual proof first, tapos honest trade-off kung sino ang hindi bagay dito.",
-        closing: "Solid 'to kung ang hanap mo ay practical at walang sabit araw-araw.",
-        cta: activeRoom === "affiliate"
-          ? `Check mo yung ${aff.platform} link/yellow basket habang may voucher [check].`
-          : (state.profile.offer || "Comment GUIDE para sa free template."),
+        demo_proof: `Real usage notes: ${aff.product_details || "[check specs/materials]"}. Price/voucher note: ${aff.price_note || "[check]"}.`,
+        skip_if: "Skip mo 'to kung kailangan mo ng industrial/heavy-duty specs na hindi nakalista [check].",
+        closing: "Malinaw ang gamit kung sakto sa routine mo.",
+        cta: `Tap the yellow basket on ${aff.platform} para i-check yung current voucher at COD terms [check].`,
+        reply_script: `Replying to comment: "${aff.main_objection || "Matibay ba 'to?"}" — Eto yung actual demo; i-check mo lang din yung [check] seller rating bago mag-checkout.`,
         shot_list: [
-          { beat: "0-3s Hook", framing: "Close-up", action: "Physical demo + SEO text hook on screen" },
-          { beat: "3-12s Problem & Demo", framing: "Medium", action: "Show real use + answer main objection" },
-          { beat: "12-25s Fit & CTA", framing: "Medium", action: "Honest caveat + point to basket/caption" }
+          { beat: "0-3s Hook Stack", framing: "Close-up", action: "Action starts immediately", overlay_safe: "Top/mid-center keyword", sfx: "Crisp cut / click" },
+          { beat: "3-15s Proof", framing: "Medium", action: "Show real use + caveat", overlay_safe: "Upper-middle callout", sfx: "Natural room audio" },
+          { beat: "15-25s Basket CTA", framing: "Medium", action: "Point toward basket UI", overlay_safe: "Above bottom bar", sfx: "Soft chime" }
         ],
-        edit_guide: "CapCut: Cut dead air, bold high-contrast captions, keep keyword visible in the first 3 seconds.",
-        check_flags: ["Confirm live price/voucher/COD availability before posting."],
+        edit_guide: "CapCut: Cut pauses >0.25s, keep captions above the bottom cart/caption safe zone, match cuts to actions.",
+        check_flags: ["Verify live price/voucher/stock [check]", "Confirm seller rating & disclosure toggle"],
         seo_package: activeRoom === "affiliate" ? {
-          keywords: [aff.primary_keyword || session.idea, "TikTok Shop Philippines", "sulit finds"],
-          caption: `Honest review: ${session.idea}. ${aff.price_note ? "Check current " + aff.price_note : "[check price/voucher]"} bago mag-checkout!`,
-          hashtags: ["#BudolFindsPH", "#SulitFinds", "#AffiliatePH", "#HonestReviewPH"],
-          disclosure_note: "Affiliate link / commission disclosure — verify platform toggle before posting."
+          keywords: [aff.primary_keyword || session.idea, `${aff.platform} PH`, "honest review"],
+          caption: `${aff.primary_keyword || session.idea} — ${aff.proof_type}. ${aff.price_note ? "Check " + aff.price_note : "[check voucher/price]"}.`,
+          hashtags: ["#TikTokShopPH", "#AffiliatePH", "#BudolFindsPH", "#HonestReviewPH"],
+          disclosure_note: "Paid partnership / affiliate commission disclosure required before posting."
         } : null
       });
     }
@@ -852,35 +861,48 @@ Otherwise return JSON: ${schemaHint}.`;
     session.currentScript = { ...s, id: Date.now(), room: activeRoom, language: session.language, status: "idea" };
     document.getElementById("interviewCard").style.display = "none";
     document.getElementById("scriptCard").style.display = "block";
+    document.getElementById("shopQaBox").style.display = activeRoom === "affiliate" ? "block" : "none";
+    document.querySelectorAll(".qa-check").forEach(cb => { cb.checked = false; });
+
     document.getElementById("scriptMeta").textContent = `${activeRoom.toUpperCase()} · ${session.language.toUpperCase()}${session.revision ? " · REV " + session.revision : ""} · READY ✓`;
     document.getElementById("scriptTitle").textContent = s.title;
 
-    const shots = (s.shot_list || []).map(x => `<tr><td>${x.beat}</td><td>${x.framing}</td><td>${x.action}</td></tr>`).join("");
+    const shots = (s.shot_list || []).map(x => `<tr><td>${x.beat || ""}</td><td>${x.framing || ""}</td><td>${x.action || ""}</td><td>${x.overlay_safe || ""}</td><td>${x.sfx || ""}</td></tr>`).join("");
     const flags = (s.check_flags || []).map(f => `<span class="badge fix">${f}</span>`).join(" ");
     const variantsHtml = (s.hook_variants && s.hook_variants.length)
-      ? `<div class="script-block"><div class="script-label">A/B Hook Variants (For Higher CTR)</div>${s.hook_variants.map((h, i) => `<div class="hook-chip"><strong>#${i + 1}:</strong> ${highlightCheck(h)}</div>`).join("")}</div>`
+      ? `<div class="script-block"><div class="script-label">A/B Hook Variants (Test 1 Variable)</div>${s.hook_variants.map((h, i) => typeof h === "string"
+          ? `<div class="hook-chip"><strong>#${i + 1}:</strong> ${highlightCheck(h)}</div>`
+          : `<div class="hook-chip"><span class="badge fix">${h.mechanic || "Angle"}</span> <span class="muted" style="font-size:11px;">${h.goal || ""}</span><div style="margin-top:4px;">${highlightCheck(h.line || "")}</div></div>`
+        ).join("")}</div>`
       : "";
     const seoHtml = s.seo_package
-      ? `<div class="script-block"><div class="script-label">Affiliate SEO &amp; Publishing Package</div>
-          <div class="seo-box">
-            <strong>Keywords:</strong> ${(s.seo_package.keywords || []).join(", ")}<br/>
-            <strong>Caption:</strong> ${highlightCheck(s.seo_package.caption || "")}<br/>
-            <strong>Hashtags:</strong> ${(s.seo_package.hashtags || []).join(" ")}<br/>
-            <strong>Disclosure:</strong> ${s.seo_package.disclosure_note || "Enable affiliate/paid partnership disclosure."}
-          </div>
-        </div>`
+      ? `<div class="script-block"><div class="script-label">Affiliate SEO &amp; Publishing Package</div><div class="seo-box"><strong>Keywords:</strong> ${(s.seo_package.keywords || []).join(", ")}<br/><strong>Caption:</strong> ${highlightCheck(s.seo_package.caption || "")}<br/><strong>Hashtags:</strong> ${(s.seo_package.hashtags || []).join(" ")}<br/><strong>Disclosure:</strong> ${s.seo_package.disclosure_note || ""}</div></div>`
       : "";
 
+    const bodyHtml = activeRoom === "affiliate"
+      ? `
+        <div class="script-block"><div class="script-label">0–1s Motion / Frame</div>${highlightCheck(s.frame_0_1s || s.visual_hook)}</div>
+        <div class="script-block"><div class="script-label">1–3s Hook Stack (Overlay + Spoken)</div><strong>Overlay:</strong> ${highlightCheck(s.text_hook)}<br/><strong>Spoken:</strong> ${highlightCheck(s.spoken_hook)}</div>
+        ${variantsHtml}
+        <div class="script-block"><div class="script-label">Demo &amp; Proof</div>${highlightCheck(s.demo_proof || s.follow_up)}</div>
+        <div class="script-block"><div class="script-label">Skip This If (Honesty Guard)</div>${highlightCheck(s.skip_if || s.value)}</div>
+        <div class="script-block"><div class="script-label">Yellow Basket CTA</div>${highlightCheck(s.cta)}</div>
+        <div class="script-block"><div class="script-label">Comment-Reply Follow-Up Script</div>${highlightCheck(s.reply_script || "")}</div>
+      `
+      : `
+        <div class="script-block"><div class="script-label">Text Hook</div>${highlightCheck(s.text_hook)}</div>
+        <div class="script-block"><div class="script-label">Spoken Hook</div>${highlightCheck(s.spoken_hook)}</div>
+        <div class="script-block"><div class="script-label">Visual Hook</div>${highlightCheck(s.visual_hook)}</div>
+        ${variantsHtml}
+        <div class="script-block"><div class="script-label">Follow Up</div>${highlightCheck(s.follow_up)}</div>
+        <div class="script-block"><div class="script-label">Core Value</div>${highlightCheck(s.value)}</div>
+        <div class="script-block"><div class="script-label">Closing</div>${highlightCheck(s.closing)}</div>
+        <div class="script-block"><div class="script-label">CTA</div>${highlightCheck(s.cta)}</div>
+      `;
+
     document.getElementById("scriptBody").innerHTML = `
-      <div class="script-block"><div class="script-label">Text Hook</div>${highlightCheck(s.text_hook)}</div>
-      <div class="script-block"><div class="script-label">Spoken Hook</div>${highlightCheck(s.spoken_hook)}</div>
-      <div class="script-block"><div class="script-label">Visual Hook</div>${highlightCheck(s.visual_hook)}</div>
-      ${variantsHtml}
-      <div class="script-block"><div class="script-label">Follow Up</div>${highlightCheck(s.follow_up)}</div>
-      <div class="script-block"><div class="script-label">Core Value / Demo</div>${highlightCheck(s.value)}</div>
-      <div class="script-block"><div class="script-label">Closing</div>${highlightCheck(s.closing)}</div>
-      <div class="script-block"><div class="script-label">CTA</div>${highlightCheck(s.cta)}</div>
-      <div class="script-block"><div class="script-label">Shot List</div><table><tr><th>Beat</th><th>Framing</th><th>Action</th></tr>${shots}</table></div>
+      ${bodyHtml}
+      <div class="script-block"><div class="script-label">Shot List (Safe-Zone &amp; SFX)</div><table><tr><th>Beat</th><th>Framing</th><th>Action</th><th>Safe-Zone Text</th><th>SFX</th></tr>${shots}</table></div>
       <div class="script-block"><div class="script-label">Editing Guide</div>${s.edit_guide || ""}</div>
       ${seoHtml}
       <div class="script-block"><div class="script-label">[check] Pre-Publish Flags</div>${flags || '<span class="badge keep">No unverified lines</span>'}</div>
@@ -888,55 +910,27 @@ Otherwise return JSON: ${schemaHint}.`;
     addLog("Script Ready", s.title);
   }
 
-  // REVIEW MY SCRIPT
   async function runReview() {
     const draft = document.getElementById("reviewInput").value.trim();
     if (!draft) return alert("Paste a draft script first!");
     const lang = document.getElementById("reviewLang").value;
     const btn = document.getElementById("reviewBtn");
     btn.disabled = true; btn.textContent = "Reviewing...";
-
     let result;
     if (!state.demoMode) {
       try {
-        const prompt = `You are a sharp short-form script editor. Review the creator's draft line by line.
-KEEP lines that sound natural and specific. FIX lines that are generic, slow, robotic, or weak.
-Profile: ${JSON.stringify(state.profile)}
-Language: ${lang}
-Draft: ${draft}
-Return ONLY valid JSON: {"summary":"...","items":[{"status":"KEEP","line":"...","note":"...","rewrite":""}],"polished_draft":"..."}.
-Use status "KEEP" or "FIX". Only fill rewrite when status is "FIX".`;
-        result = await callWorker(prompt);
-      } catch (err) {
-        alert("Worker error: " + err.message + " — showing Demo output.");
-      }
+        result = await callWorker(`Review this TikTok/short-form draft line by line. KEEP natural/specific lines, FIX weak/generic ones. Language: ${lang}. Draft: ${draft}. Return ONLY JSON: {"summary":"...","items":[{"status":"KEEP","line":"...","note":"...","rewrite":""}],"polished_draft":"..."}.`);
+      } catch (err) { alert("Worker error: " + err.message); }
     }
-
     if (!result) {
-      result = {
-        summary: "Strong core idea, just tighten the opening line.",
-        items: [
-          { status: "FIX", line: draft.split("\n")[0] || draft.slice(0, 60), note: "Lead directly with the tension/moment instead of setup.", rewrite: "Akala ko discipline ang kulang — mali pala yung setup." },
-          { status: "KEEP", line: draft.split("\n")[1] || "Your main lesson", note: "Clear and conversational.", rewrite: "" }
-        ],
-        polished_draft: "Akala ko discipline ang kulang — mali pala yung setup.\n\n" + draft
-      };
+      result = { summary: "Tighten opening line.", items: [{ status: "FIX", line: draft.slice(0, 60), note: "Start with action.", rewrite: "Unahin mo yung demo sa first 2 seconds." }], polished_draft: draft };
     }
-
     lastPolishedReview = result.polished_draft || "";
     document.getElementById("reviewSummary").textContent = result.summary || "Review Complete";
     document.getElementById("reviewPolished").textContent = lastPolishedReview;
     document.getElementById("reviewItems").innerHTML = (result.items || []).map(item => `
-      <div class="review-item">
-        <div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:6px; align-items:center;">
-          <span class="badge ${item.status === "KEEP" ? "keep" : "fix"}">${item.status}</span>
-          <span class="muted" style="font-size:11.5px;">${item.note || ""}</span>
-        </div>
-        <div style="font-size:13px;">${item.line || ""}</div>
-        ${item.rewrite ? `<div style="margin-top:6px; font-size:12.5px; color:var(--green);">→ ${item.rewrite}</div>` : ""}
-      </div>
+      <div class="review-item"><div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:6px;"><span class="badge ${item.status === "KEEP" ? "keep" : "fix"}">${item.status}</span><span class="muted" style="font-size:11.5px;">${item.note || ""}</span></div><div>${item.line || ""}</div>${item.rewrite ? `<div style="margin-top:6px; color:var(--green);">→ ${item.rewrite}</div>` : ""}</div>
     `).join("");
-
     document.getElementById("reviewOutput").style.display = "block";
     btn.disabled = false; btn.textContent = "Review draft";
   }
@@ -947,7 +941,6 @@ Use status "KEEP" or "FIX". Only fill rewrite when status is "FIX".`;
     alert("Polished draft copied!");
   }
 
-  // IDEA VARIATIONS (1 -> 10) WITH FORCED-IMPROVE REFRESH
   async function runVariations(isRefresh = false) {
     const idea = document.getElementById("varInput").value.trim();
     if (!idea) return alert("Enter a base idea first!");
@@ -955,51 +948,21 @@ Use status "KEEP" or "FIX". Only fill rewrite when status is "FIX".`;
     const btn = isRefresh ? document.getElementById("varRefreshBtn") : document.getElementById("varBtn");
     const originalText = btn.textContent;
     btn.disabled = true; btn.textContent = isRefresh ? "↻ Improving..." : "Generating...";
-
     if (!isRefresh) seenVariations = [];
-
     let result;
     if (!state.demoMode) {
       try {
-        const refreshRule = isRefresh && seenVariations.length
-          ? `\nREFRESH / IMPROVE MODE: Do NOT repeat ANY of these previously generated hooks:\n${seenVariations.map(h => "- " + h).join("\n")}\nDeliver 10 noticeably SHARPER, higher-CTR, more specific, curiosity-driven angles with stronger search intent.`
-          : "";
-        const prompt = `You are an expert Filipino short-form strategist & affiliate SEO specialist. Turn 1 base idea into 10 distinct video angles (mix of reach, trust, affiliate).
-Profile: ${JSON.stringify(state.profile)}
-Language: ${lang}
-Base idea: ${idea}${refreshRule}
-Return ONLY valid JSON: {"variations":[{"format":"Story|Myth-Bust|POV|Before/After|Mistake|Listicle|Demo|Hot Take|FAQ|Comparison","room":"reach|trust|affiliate","hook":"...","angle":"..."}]}. Generate exactly 10 items.`;
-        result = await callWorker(prompt);
-      } catch (err) {
-        alert("Worker error: " + err.message + " — showing Demo output.");
-      }
+        const refreshRule = isRefresh && seenVariations.length ? `\nDo NOT repeat:\n${seenVariations.map(h => "- " + h).join("\n")}` : "";
+        result = await callWorker(`Turn 1 idea into 10 distinct short-form angles (reach, trust, affiliate). Language: ${lang}. Idea: ${idea}.${refreshRule} Return ONLY JSON: {"variations":[{"format":"...","room":"reach|trust|affiliate","hook":"...","angle":"..."}]}.`);
+      } catch (err) { alert("Worker error: " + err.message); }
     }
-
     if (!result || !result.variations) {
-      result = {
-        variations: [
-          { format: "Story", room: "reach", hook: `Unang subok ko sa ${idea}, sablay agad.`, angle: "Share the specific day it clicked." },
-          { format: "Myth-Bust", room: "trust", hook: `Hindi mo kailangan ng mahal para sa ${idea}.`, angle: "Debunk the #1 beginner excuse." },
-          { format: "Mistake", room: "trust", hook: `3 maling gawa sa ${idea}.`, angle: "Quick rapid-fire fixes." },
-          { format: "Demo", room: "affiliate", hook: `Ganito ko ginagamit ito araw-araw.`, angle: "Show one real-life result." }
-        ]
-      };
+      result = { variations: [{ format: "Demo", room: "affiliate", hook: `Worth it ba yung ${idea}?`, angle: "Show 1 real use." }] };
     }
-
     result.variations.forEach(v => { if (v.hook) seenVariations.push(v.hook); });
-
     document.getElementById("varGrid").innerHTML = result.variations.map(v => `
-      <div class="var-card">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <span class="badge fix">${v.format}</span>
-          <span class="muted" style="font-size:11px; text-transform:uppercase;">${v.room}</span>
-        </div>
-        <strong>${v.hook}</strong>
-        <p class="muted" style="font-size:12px;">${v.angle}</p>
-        <button class="btn small secondary" style="margin-top:auto;" onclick='useVariation(${JSON.stringify(v.hook + " — " + v.angle)}, "${v.room}", "${lang}")'>Use in Studio →</button>
-      </div>
+      <div class="var-card"><div style="display:flex; justify-content:space-between;"><span class="badge fix">${v.format}</span><span class="muted" style="font-size:11px;">${v.room}</span></div><strong>${v.hook}</strong><p class="muted" style="font-size:12px;">${v.angle}</p><button class="btn small secondary" style="margin-top:auto;" onclick='useVariation(${JSON.stringify(v.hook + " — " + v.angle)}, "${v.room}", "${lang}")'>Use in Studio →</button></div>
     `).join("");
-
     document.getElementById("varOutput").style.display = "block";
     document.getElementById("varRefreshBtn").style.display = "inline-block";
     btn.disabled = false; btn.textContent = originalText;
@@ -1014,13 +977,11 @@ Return ONLY valid JSON: {"variations":[{"format":"Story|Myth-Bust|POV|Before/Aft
   }
 
   function toMarkdown(s) {
-    const variants = (s.hook_variants && s.hook_variants.length)
-      ? `\n## A/B Hook Variants\n${s.hook_variants.map((h, i) => `${i + 1}. ${h}`).join("\n")}\n`
-      : "";
     const seo = s.seo_package
       ? `\n## Affiliate SEO Package\n- **Keywords:** ${(s.seo_package.keywords || []).join(", ")}\n- **Caption:** ${s.seo_package.caption || ""}\n- **Hashtags:** ${(s.seo_package.hashtags || []).join(" ")}\n- **Disclosure:** ${s.seo_package.disclosure_note || ""}\n`
       : "";
-    return `# ${s.title}\n\n- **Text Hook:** ${s.text_hook}\n- **Spoken Hook:** ${s.spoken_hook}\n- **Visual Hook:** ${s.visual_hook}\n${variants}\n## Follow Up\n${s.follow_up}\n\n## Value / Demo\n${s.value}\n\n## Closing\n${s.closing}\n\n## CTA\n${s.cta}\n\n## Editing Guide\n${s.edit_guide}\n${seo}`;
+    const reply = s.reply_script ? `\n## Comment-Reply Follow-Up\n${s.reply_script}\n` : "";
+    return `# ${s.title}\n\n- **0-1s Frame:** ${s.frame_0_1s || s.visual_hook || ""}\n- **Text Hook:** ${s.text_hook || ""}\n- **Spoken Hook:** ${s.spoken_hook || ""}\n- **Demo / Proof:** ${s.demo_proof || s.follow_up || ""}\n- **Skip If:** ${s.skip_if || s.value || ""}\n- **CTA:** ${s.cta || ""}\n${reply}\n## Editing Guide\n${s.edit_guide || ""}\n${seo}`;
   }
 
   function copyMarkdown() {
@@ -1034,14 +995,16 @@ Return ONLY valid JSON: {"variations":[{"format":"Story|Myth-Bust|POV|Before/Aft
     const blob = new Blob([toMarkdown(session.currentScript)], { type: "text/markdown" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = `${session.currentScript.title.replace(/[^a-z0-9]/gi, "-").toLowerCase()}.md`;
+    a.download = `${(session.currentScript.title || "script").replace(/[^a-z0-9]/gi, "-").toLowerCase()}.md`;
     a.click();
   }
 
   function saveCurrentScript() {
     if (!session.currentScript) return;
     const hasCheck = JSON.stringify(session.currentScript).toLowerCase().includes("[check]");
-    if (hasCheck && !confirm("Heads up: This script still has [check] flags. Save it to the board anyway? (Remember to verify before posting.)")) {
+    const qaBoxes = [...document.querySelectorAll(".qa-check")];
+    const qaIncomplete = activeRoom === "affiliate" && qaBoxes.some(cb => !cb.checked);
+    if ((hasCheck || qaIncomplete) && !confirm("Some [check] flags or Shop QA boxes are still unchecked. Save to board anyway?")) {
       return;
     }
     state.scripts.unshift(session.currentScript);
@@ -1060,31 +1023,16 @@ Return ONLY valid JSON: {"variations":[{"format":"Story|Myth-Bust|POV|Before/Aft
       const container = document.getElementById("col-" + col);
       const items = state.scripts.filter(s => (s.status || "idea") === col);
       container.innerHTML = items.map(s => `
-        <div class="board-card">
-          <strong>${s.title}</strong>
-          <span class="badge fix">${s.room}</span>
-          <select style="margin-top:8px; padding:4px;" onchange="moveStatus(${s.id}, this.value)">
-            <option value="idea" ${col==="idea"?"selected":""}>Idea</option>
-            <option value="drafted" ${col==="drafted"?"selected":""}>Drafted</option>
-            <option value="filmed" ${col==="filmed"?"selected":""}>Filmed</option>
-            <option value="posted" ${col==="posted"?"selected":""}>Posted</option>
-          </select>
-        </div>
+        <div class="board-card"><strong>${s.title}</strong><span class="badge fix">${s.room}</span><select style="margin-top:8px; padding:4px;" onchange="moveStatus(${s.id}, this.value)"><option value="idea" ${col==="idea"?"selected":""}>Idea</option><option value="drafted" ${col==="drafted"?"selected":""}>Drafted</option><option value="filmed" ${col==="filmed"?"selected":""}>Filmed</option><option value="posted" ${col==="posted"?"selected":""}>Posted</option></select></div>
       `).join("") || `<p class="muted" style="font-size:11px;">Empty</p>`;
     });
   }
 
   function renderSaved() {
     const q = (document.getElementById("searchSaved").value || "").toLowerCase();
-    const list = state.scripts.filter(s => (s.title + " " + s.spoken_hook).toLowerCase().includes(q));
+    const list = state.scripts.filter(s => (s.title + " " + (s.spoken_hook || "")).toLowerCase().includes(q));
     document.getElementById("savedList").innerHTML = list.map(s => `
-      <div class="script-block" style="display:flex; justify-content:space-between; gap:10px; align-items:center;">
-        <div>
-          <strong>${s.title}</strong><br/>
-          <span class="muted" style="font-size:12px;">${s.room.toUpperCase()} · ${s.language} · ${s.spoken_hook}</span>
-        </div>
-        <button class="btn ghost small" onclick="deleteScript(${s.id})">Delete</button>
-      </div>
+      <div class="script-block" style="display:flex; justify-content:space-between; gap:10px; align-items:center;"><div><strong>${s.title}</strong><br/><span class="muted" style="font-size:12px;">${s.room.toUpperCase()} · ${s.language} · ${s.spoken_hook || ""}</span></div><button class="btn ghost small" onclick="deleteScript(${s.id})">Delete</button></div>
     `).join("") || `<p class="muted">No saved scripts yet.</p>`;
   }
 
