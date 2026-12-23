@@ -80,7 +80,7 @@
     @media (max-width: 720px) { .var-grid { grid-template-columns: 1fr; } }
     .var-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; }
     .chat-box { max-height: 260px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin: 10px 0; padding: 8px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; }
-    .msg { padding: 8px 11px; border-radius: 10px; font-size: 12.5px; max-width: 85%; }
+    .msg { padding: 8px 11px; border-radius: 10px; font-size: 12.5px; max-width: 85%; white-space: pre-wrap; }
     .msg.user { background: var(--accent); color: #fff; align-self: flex-end; }
     .msg.bot { background: var(--surface-2); border: 1px solid var(--border); align-self: flex-start; }
     .drop-zone { border: 1px dashed var(--border); border-radius: 8px; padding: 10px; text-align: center; font-size: 12px; color: var(--muted); margin-top: 8px; background: var(--bg); }
@@ -323,7 +323,7 @@
             <div class="msg bot">Drop a hook or product pitch below. I'll react as your Dream Follower / Buyer.</div>
           </div>
           <div class="row">
-            <input type="text" id="personaMsg" placeholder='e.g. Would you stop for: "Nag-quit ka by week 2?"' />
+            <input type="text" id="personaMsg" placeholder='e.g. Would you stop for: "Nag-quit ka by week 2?"' onkeydown="if (event.key === 'Enter') talkToPersona();" />
             <button class="btn small" style="flex:0;" onclick="talkToPersona()">Test</button>
           </div>
         </div>
@@ -393,6 +393,7 @@
   let session = { round: 0, maxRounds: 3, idea: "", language: "taglish", answers: [], scriptsBatch: [], activeIdx: 0, revision: 0, editor: "CapCut" };
   let reviewData = null;
   let seenVariations = [];
+  let personaChatHistory = [];
 
   function persist() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
 
@@ -480,16 +481,61 @@
   }
   function resetAll() { if (confirm("Reset all local data?")) { localStorage.removeItem(STORAGE_KEY); location.reload(); } }
 
-  async function callWorker(promptText, images = []) {
+  function extractModelText(data) {
+    return (
+      data?.data?.choices?.[0]?.message?.content ??
+      data?.choices?.[0]?.message?.content ??
+      data?.candidates?.[0]?.content?.parts?.[0]?.text ??
+      data?.reply ??
+      ""
+    );
+  }
+
+  function parseJsonLoose(rawText) {
+    const cleaned = String(rawText || "")
+      .replace(/^```(?:json)?\s*/i, "")
+      .replace(/\s*```$/i, "")
+      .trim();
+    if (!cleaned) return {};
+    try {
+      return JSON.parse(cleaned);
+    } catch (_) {
+      return { reply: cleaned };
+    }
+  }
+
+  async function callWorker(promptText, images = [], opts = {}) {
+    const cleanImages = Array.isArray(images) ? images.filter(Boolean) : [];
+    const messages = opts.messages || [
+      ...(opts.system ? [{ role: "system", content: opts.system }] : []),
+      { role: "user", content: promptText }
+    ];
+
+    const body = {
+      prompt: promptText,
+      payload: {
+        messages,
+        temperature: opts.temperature ?? 0.7
+      }
+    };
+    if (cleanImages.length > 0) body.images = cleanImages;
+
     const res = await fetch(WORKER_URL, {
-      method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ prompt: promptText, images })
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
     });
-    if (!res.ok) throw new Error(`Worker HTTP ${res.status}`);
-    const data = await res.json();
-    if (data.error) throw new Error(data.error.message || JSON.stringify(data.error));
-    const raw = (data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}").replace(/^```json|```$/g, "").trim();
-    return JSON.parse(raw);
+
+    const rawText = await res.text();
+    if (!res.ok) throw new Error(`Worker HTTP ${res.status}: ${rawText}`);
+
+    const data = JSON.parse(rawText);
+    if (data.error) {
+      throw new Error(typeof data.error === "string" ? data.error : (data.error.message || JSON.stringify(data.error)));
+    }
+
+    const contentText = extractModelText(data);
+    return parseJsonLoose(contentText);
   }
 
   function getWriteOptions() {
@@ -779,16 +825,51 @@ ${!forceWrite && session.round <= session.maxRounds ? 'Return JSON: {"phase":"in
   async function talkToPersona() {
     const input = document.getElementById("personaMsg"), txt = input.value.trim(); if (!txt) return;
     const chat = document.getElementById("personaChat");
-    chat.innerHTML += `<div class="msg user">${txt}</div>`;
+    const userDiv = document.createElement("div");
+    userDiv.className = "msg user";
+    userDiv.textContent = txt;
+    chat.appendChild(userDiv);
     input.value = "";
-    let reply = `Bilang ${state.persona.name}, titigil ako dito—pero sabihin mo agad sa line 2 kung bakit sulit 'to.`;
+    chat.scrollTop = chat.scrollHeight;
+
+    const pName = state.persona.name || "Busy Builder Ben";
+    let reply = "";
     if (!state.demoMode) {
       try {
-        const res = await callWorker(`Roleplay as this exact persona: ${JSON.stringify(state.persona)}. React honestly in natural Taglish to this creator's hook/question: "${txt}". Give 1 crisp reaction + 1 tweak. Return ONLY JSON: {"reply":"..."}.`);
-        if (res.reply) reply = res.reply;
-      } catch (e) { reply = "Worker error: " + e.message; }
+        const recent = personaChatHistory
+          .slice(-6)
+          .map(m => `${m.role === "user" ? "Creator" : pName}: ${m.text}`)
+          .join("\n");
+        const prompt = [
+          `Roleplay as this exact persona: ${JSON.stringify(state.persona)}.`,
+          recent ? `Recent turns:\n${recent}` : "",
+          `React honestly in natural Taglish to this creator's hook/question: "${txt}".`,
+          `Do NOT start with "Bilang ${pName}".`,
+          `Give 1 crisp reaction to the specific input + 1 tweak.`,
+          `Return ONLY JSON: {"reply":"..."}.`
+        ].filter(Boolean).join("\n");
+
+        const res = await callWorker(prompt, [], {
+          system: "You are testing TikTok affiliate hooks in natural Taglish. Be blunt, specific, and never repeat a generic opener.",
+          temperature: 0.7
+        });
+        reply = (res?.reply || "").trim();
+        if (!reply) throw new Error("Empty model reply");
+      } catch (e) {
+        reply = "Worker error: " + e.message;
+      }
+    } else {
+      reply = `Titigil ako dito—pero sabihin mo agad sa line 2 kung bakit sulit 'to para sa "${txt}".`;
     }
-    chat.innerHTML += `<div class="msg bot"><strong>${state.persona.name}:</strong> ${reply}</div>`;
+
+    personaChatHistory.push({ role: "user", text: txt }, { role: "assistant", text: reply });
+    const botDiv = document.createElement("div");
+    botDiv.className = "msg bot";
+    const strong = document.createElement("strong");
+    strong.textContent = `${pName}: `;
+    botDiv.appendChild(strong);
+    botDiv.appendChild(document.createTextNode(reply));
+    chat.appendChild(botDiv);
     chat.scrollTop = chat.scrollHeight;
   }
 
