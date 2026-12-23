@@ -3,305 +3,92 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Personal Script Room</title>
+  <title>Personal Script Room · All-in-One</title>
   <style>
     :root {
-      --bg: #0e0e10;
-      --surface: #16161a;
-      --surface-2: #1f1f24;
-      --border: #2a2a32;
-      --text: #f4f4f6;
-      --muted: #9a9aa6;
-      --accent: #f26b3a;
-      --accent-soft: rgba(242, 107, 58, 0.14);
-      --green: #3ddc97;
-      --green-soft: rgba(61, 220, 151, 0.14);
-      --radius: 12px;
+      --bg: #0e0e10; --surface: #16161a; --surface-2: #1f1f24; --border: #2a2a32;
+      --text: #f4f4f6; --muted: #9a9aa6; --accent: #f26b3a; --accent-soft: rgba(242,107,58,.14);
+      --green: #3ddc97; --green-soft: rgba(61,220,151,.14); --blue: #5da9ff; --blue-soft: rgba(93,169,255,.14);
+      --yellow: #f5c542; --yellow-soft: rgba(245,197,66,.14); --radius: 12px;
       --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: var(--font);
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      min-height: 100vh;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(14, 14, 16, 0.92);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-    .brand { font-weight: 800; letter-spacing: -0.02em; font-size: 16px; }
+    body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.5; min-height: 100vh; }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(14,14,16,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .brand { font-weight: 800; letter-spacing: -.02em; font-size: 15px; }
     .brand span { color: var(--accent); }
-
-    nav { display: flex; gap: 5px; flex-wrap: wrap; }
-    .nav-btn {
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--muted);
-      padding: 7px 11px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 12.5px;
-      font-weight: 600;
-    }
-    .nav-btn.active, .nav-btn:hover {
-      color: var(--text);
-      background: var(--surface-2);
-      border-color: var(--border);
-    }
-
-    .btn {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      padding: 9px 14px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
+    nav { display: flex; gap: 4px; flex-wrap: wrap; }
+    .nav-btn { background: transparent; border: 1px solid transparent; color: var(--muted); padding: 6px 10px; border-radius: 8px; cursor: pointer; font-size: 12px; font-weight: 600; }
+    .nav-btn.active, .nav-btn:hover { color: var(--text); background: var(--surface-2); border-color: var(--border); }
+    .btn { background: var(--accent); color: #fff; border: none; padding: 8px 13px; border-radius: 8px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
     .btn:hover { filter: brightness(1.08); }
-    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-    .btn.secondary {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .btn.ghost {
-      background: transparent;
-      color: var(--muted);
-      border: 1px solid var(--border);
-    }
-    .btn.small { padding: 6px 10px; font-size: 12px; }
-
-    main { max-width: 1140px; margin: 0 auto; padding: 24px 20px 60px; }
+    .btn:disabled { opacity: .55; cursor: not-allowed; }
+    .btn.secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn.ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+    .btn.small { padding: 5px 9px; font-size: 11.5px; }
+    main { max-width: 1180px; margin: 0 auto; padding: 20px 18px 60px; }
     .view { display: none; }
     .view.active { display: block; }
-
-    .grid-2 { display: grid; grid-template-columns: 1.28fr 0.72fr; gap: 20px; }
-    @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      margin-bottom: 16px;
-    }
-    .eyebrow {
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent);
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-    h1 { font-size: 24px; letter-spacing: -0.02em; margin-bottom: 6px; }
-    h2 { font-size: 17px; margin-bottom: 8px; }
-    p.muted { color: var(--muted); font-size: 13px; }
-
-    label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 4px; font-weight: 600; }
-    input[type="text"], textarea, select {
-      width: 100%;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 13px;
-    }
-    textarea { min-height: 78px; resize: vertical; }
-
-    .rooms { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
-    .room-pill {
-      flex: 1;
-      min-width: 130px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 10px 12px;
-      border-radius: 10px;
-      cursor: pointer;
-      text-align: left;
-    }
-    .room-pill strong { display: block; color: var(--text); font-size: 14px; }
+    .grid-2 { display: grid; grid-template-columns: 1.3fr .7fr; gap: 18px; }
+    @media (max-width: 880px) { .grid-2 { grid-template-columns: 1fr; } }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 14px; }
+    .eyebrow { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 5px; }
+    h1 { font-size: 22px; letter-spacing: -.02em; margin-bottom: 5px; }
+    h2 { font-size: 16px; margin-bottom: 6px; }
+    p.muted { color: var(--muted); font-size: 12.5px; }
+    label { display: block; font-size: 11.5px; color: var(--muted); margin: 9px 0 4px; font-weight: 600; }
+    input[type="text"], textarea, select { width: 100%; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); padding: 9px 11px; border-radius: 8px; font-family: inherit; font-size: 12.5px; }
+    textarea { min-height: 74px; resize: vertical; }
+    .row { display: flex; gap: 9px; align-items: center; flex-wrap: wrap; }
+    .row > * { flex: 1; min-width: 120px; }
+    .rooms { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .room-pill { flex: 1; min-width: 130px; background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); padding: 9px 11px; border-radius: 10px; cursor: pointer; text-align: left; }
+    .room-pill strong { display: block; color: var(--text); font-size: 13.5px; }
     .room-pill span { font-size: 11px; }
-    .room-pill.active {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-    .row > * { flex: 1; min-width: 130px; }
-
-    .option-list { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
-    .option-btn {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 11px 14px;
-      border-radius: 8px;
-      text-align: left;
-      cursor: pointer;
-      font-size: 13px;
-    }
+    .room-pill.active[data-room="reach"] { border-color: var(--accent); background: var(--accent-soft); }
+    .room-pill.active[data-room="trust"] { border-color: var(--blue); background: var(--blue-soft); }
+    .room-pill.active[data-room="affiliate"] { border-color: var(--yellow); background: var(--yellow-soft); }
+    .option-list { display: flex; flex-direction: column; gap: 7px; margin: 10px 0; }
+    .option-btn { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); padding: 10px 12px; border-radius: 8px; text-align: left; cursor: pointer; font-size: 12.5px; }
     .option-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
-
-    .log-item {
-      border-left: 2px solid var(--accent);
-      padding-left: 10px;
-      margin-bottom: 10px;
-      font-size: 12px;
-      color: var(--muted);
-    }
+    .log-item { border-left: 2px solid var(--accent); padding-left: 9px; margin-bottom: 9px; font-size: 11.5px; color: var(--muted); }
     .log-item strong { color: var(--text); display: block; }
-
-    .badge {
-      display: inline-block;
-      font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      padding: 4px 8px;
-      border-radius: 999px;
-      letter-spacing: 0.05em;
-      cursor: pointer;
-      border: none;
-    }
+    .badge { display: inline-block; font-size: 10px; font-weight: 700; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; letter-spacing: .05em; border: none; }
     .badge.fix { background: var(--accent-soft); color: var(--accent); }
     .badge.keep { background: var(--green-soft); color: var(--green); }
-
-    .script-block {
-      border-top: 1px solid var(--border);
-      padding: 10px 0;
-    }
+    .badge.blue { background: var(--blue-soft); color: var(--blue); }
+    .badge.yellow { background: var(--yellow-soft); color: var(--yellow); }
+    .script-block { border-top: 1px solid var(--border); padding: 10px 0; }
     .script-block:first-child { border-top: none; }
-    .script-label {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 4px;
-    }
-    .check-flag {
-      background: var(--accent-soft);
-      color: var(--accent);
-      padding: 1px 5px;
-      border-radius: 4px;
-      font-size: 12px;
-      font-weight: 600;
-    }
-    .seo-box {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 12px;
-      font-size: 12.5px;
-      margin-top: 6px;
-    }
-    .hook-chip {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--accent);
-      border-radius: 6px;
-      padding: 8px 10px;
-      margin-bottom: 6px;
-      font-size: 12.5px;
-    }
-    .qa-box {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 12px;
-      margin-top: 8px;
-      font-size: 12px;
-    }
-    .qa-box label {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--text);
-      margin: 5px 0;
-      font-weight: 500;
-      cursor: pointer;
-    }
-    .qa-box input[type="checkbox"] { width: auto; }
-
-    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12px; }
-    th, td {
-      border-bottom: 1px solid var(--border);
-      padding: 8px 6px;
-      text-align: left;
-      vertical-align: top;
-    }
-    th { color: var(--muted); font-weight: 600; }
-
-    .board {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-    }
-    @media (max-width: 860px) { .board { grid-template-columns: 1fr 1fr; } }
-    .col {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px;
-      min-height: 220px;
-    }
-    .col h3 {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-    .board-card {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px;
-      margin-bottom: 8px;
-      font-size: 12px;
-    }
+    .script-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+    .check-flag { background: var(--accent-soft); color: var(--accent); padding: 1px 5px; border-radius: 4px; font-size: 11.5px; font-weight: 600; }
+    .hook-tabs { display: flex; gap: 6px; margin-bottom: 8px; }
+    .hook-tab { background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); padding: 5px 10px; border-radius: 7px; font-size: 11.5px; font-weight: 600; cursor: pointer; }
+    .hook-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 12.5px; margin-top: 6px; }
+    .hook-chip { background: var(--surface-2); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 6px; padding: 8px 10px; margin-bottom: 6px; font-size: 12px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 11.5px; }
+    th, td { border-bottom: 1px solid var(--border); padding: 7px 5px; text-align: left; vertical-align: top; }
+    th { color: var(--muted); }
+    .board { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; overflow-x: auto; }
+    @media (max-width: 980px) { .board { grid-template-columns: repeat(2, 1fr); } }
+    .col { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px; min-height: 220px; }
+    .col h3 { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 8px; }
+    .board-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 9px; margin-bottom: 8px; font-size: 11.5px; }
     .board-card strong { display: block; margin-bottom: 4px; }
-
-    .review-item {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px;
-      margin-bottom: 10px;
-    }
-    .var-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
+    .var-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     @media (max-width: 720px) { .var-grid { grid-template-columns: 1fr; } }
-    .var-card {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 13px;
-    }
+    .var-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; }
+    .chat-box { max-height: 260px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin: 10px 0; padding: 8px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; }
+    .msg { padding: 8px 11px; border-radius: 10px; font-size: 12.5px; max-width: 85%; }
+    .msg.user { background: var(--accent); color: #fff; align-self: flex-end; }
+    .msg.bot { background: var(--surface-2); border: 1px solid var(--border); align-self: flex-start; }
+    .drop-zone { border: 1px dashed var(--border); border-radius: 8px; padding: 10px; text-align: center; font-size: 12px; color: var(--muted); margin-top: 8px; background: var(--bg); }
+    .thumbs { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .thumbs img { width: 56px; height: 56px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); }
+    .qa-box label { display: flex; align-items: center; gap: 8px; color: var(--text); margin: 4px 0; font-weight: 500; cursor: pointer; }
+    .qa-box input[type="checkbox"] { width: auto; }
+    .script-tabs { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
   </style>
 </head>
 <body>
@@ -309,150 +96,111 @@
 <header>
   <div class="brand">Personal <span>Script Room</span></div>
   <nav>
-    <button class="nav-btn active" data-tab="studio" onclick="switchTab('studio', this)">Script Studio</button>
-    <button class="nav-btn" data-tab="review" onclick="switchTab('review', this)">Review My Script</button>
-    <button class="nav-btn" data-tab="ideas" onclick="switchTab('ideas', this)">Idea Variations</button>
-    <button class="nav-btn" data-tab="profile" onclick="switchTab('profile', this)">Profile &amp; Teach</button>
+    <button class="nav-btn active" data-tab="studio" onclick="switchTab('studio', this)">Studio &amp; Batch</button>
+    <button class="nav-btn" data-tab="ideas" onclick="switchTab('ideas', this)">Ideas &amp; Bank</button>
+    <button class="nav-btn" data-tab="review" onclick="switchTab('review', this)">Review &amp; Replicate</button>
+    <button class="nav-btn" data-tab="persona" onclick="switchTab('persona', this)">Persona &amp; Graph</button>
     <button class="nav-btn" data-tab="board" onclick="switchTab('board', this)">Content Board</button>
-    <button class="nav-btn" data-tab="saved" onclick="switchTab('saved', this)">Saved Scripts</button>
+    <button class="nav-btn" data-tab="saved" onclick="switchTab('saved', this)">Saved</button>
   </nav>
-  <button id="modeToggleBtn" class="badge fix" onclick="toggleDemoMode()" title="Click to toggle Live vs Demo mode">
-    WORKER LIVE
-  </button>
+  <button id="modeToggleBtn" class="badge fix" onclick="toggleDemoMode()">WORKER LIVE</button>
 </header>
 
 <main>
-  <!-- SCRIPT STUDIO -->
+  <!-- 1. STUDIO & BATCH -->
   <section id="view-studio" class="view active">
     <div class="grid-2">
       <div>
         <div class="card">
-          <div class="eyebrow">Interviews you first, then writes</div>
+          <div class="eyebrow">01 · Write — Interviews you first, or batch 1/3/5</div>
           <h1>Drop an idea. Get a script na tunog ikaw.</h1>
 
-          <div class="rooms" style="margin-top:14px;">
-            <button class="room-pill active" data-room="reach" onclick="selectRoom('reach')">
-              <strong>Reach</strong>
-              <span>TOF · Story &amp; Discovery</span>
-            </button>
-            <button class="room-pill" data-room="trust" onclick="selectRoom('trust')">
-              <strong>Trust</strong>
-              <span>MOF · Teaching &amp; Proof</span>
-            </button>
-            <button class="room-pill" data-room="affiliate" onclick="selectRoom('affiliate')">
-              <strong>Affiliate</strong>
-              <span>BOF · TikTok Shop &amp; SEO</span>
-            </button>
+          <div class="rooms" style="margin-top:12px;">
+            <button class="room-pill active" data-room="reach" onclick="selectRoom('reach')"><strong>Thirdy · Reach</strong><span>TOF · Story &amp; Discovery</span></button>
+            <button class="room-pill" data-room="trust" onclick="selectRoom('trust')"><strong>Fel · Trust</strong><span>MOF · Teaching &amp; Proof</span></button>
+            <button class="room-pill" data-room="affiliate" onclick="selectRoom('affiliate')"><strong>Eri · Affiliate</strong><span>BOF · TikTok Shop &amp; Sales</span></button>
           </div>
 
-          <label for="ideaInput">Video idea (one line is enough)</label>
+          <label for="ideaInput">Video idea (or paste multiple lines for Batch mode)</label>
           <textarea id="ideaInput" placeholder="e.g. Safe-edge manual can opener for quick breakfast prep..."></textarea>
 
-          <!-- TIKTOK AFFILIATE BRIEF STRIP -->
+          <!-- AFFILIATE + SCREENSHOT DROP -->
           <div id="affiliateExtra" style="display:none; margin-top:8px; padding:12px; background:var(--surface-2); border:1px solid var(--border); border-radius:10px;">
-            <div class="eyebrow" style="margin-bottom:4px;">TikTok Shop Brief &amp; Compliance</div>
+            <div class="eyebrow">06 · Eri — Affiliate Brief &amp; Product Screenshots</div>
             <div class="row">
-              <div>
-                <label for="affPlatform">Target Platform</label>
-                <select id="affPlatform">
-                  <option value="TikTok Shop">TikTok Shop (Yellow Basket)</option>
-                  <option value="Shopee Video">Shopee Video</option>
-                  <option value="YouTube Shorts">YouTube Shorts</option>
-                  <option value="Facebook Reels">Facebook Reels</option>
-                </select>
-              </div>
-              <div>
-                <label for="affLength">Target Length</label>
-                <select id="affLength">
-                  <option value="15-25s">15–25s (Impulse Demo)</option>
-                  <option value="30-45s" selected>30–45s (Demo + Objection)</option>
-                  <option value="60s">60s (Comparison / Teardown)</option>
-                </select>
-              </div>
-              <div>
-                <label for="affProof">Proof Type</label>
-                <select id="affProof">
-                  <option value="In-hand demo">In-hand demo</option>
-                  <option value="Before/After">Before / After</option>
-                  <option value="Comment reply">Comment reply</option>
-                  <option value="Split comparison">Split comparison</option>
-                </select>
-              </div>
+              <div><label>Platform</label><select id="affPlatform"><option>TikTok Shop</option><option>Shopee Video</option><option>YouTube Shorts</option><option>Facebook Reels</option></select></div>
+              <div><label>Length</label><select id="affLength"><option value="15-25s">15–25s</option><option value="30-45s" selected>30–45s</option><option value="60s">60s</option></select></div>
+              <div><label>Proof Type</label><select id="affProof"><option>In-hand demo</option><option>Before/After</option><option>Comment reply</option><option>Split comparison</option></select></div>
             </div>
             <div class="row">
-              <div>
-                <label for="affKeyword">Primary SEO Keyword</label>
-                <input type="text" id="affKeyword" placeholder="e.g. safe edge can opener Philippines" />
-              </div>
-              <div>
-                <label for="affPrice">Price / Voucher / COD Note</label>
-                <input type="text" id="affPrice" placeholder="e.g. under ₱199, voucher, COD" />
-              </div>
-              <div>
-                <label for="affObjection">Main Buyer Objection</label>
-                <input type="text" id="affObjection" placeholder="e.g. baka mapurol agad o mahirap linisin" />
-              </div>
+              <div><label>Primary SEO Keyword</label><input type="text" id="affKeyword" placeholder="e.g. safe edge can opener PH" /></div>
+              <div><label>Price / Voucher / COD</label><input type="text" id="affPrice" placeholder="e.g. under ₱199, COD" /></div>
+              <div><label>Main Buyer Objection</label><input type="text" id="affObjection" placeholder="e.g. baka mapurol agad" /></div>
             </div>
-            <label for="affDonts">Don'ts / Forbidden Claims (no hype, no fake guarantees)</label>
-            <input type="text" id="affDonts" placeholder="e.g. no 'link in bio', no medical claims, no fake countdown" />
-            <label for="productDetails">Product details / label text (honest-only claims)</label>
-            <textarea id="productDetails" placeholder="Paste verified specs, materials, dimensions, or label notes. Missing info will be tagged [check]."></textarea>
-          </div>
-
-          <div class="row" style="margin-top:10px;">
-            <div>
-              <label for="langSelect">Language</label>
-              <select id="langSelect">
-                <option value="taglish">Taglish</option>
-                <option value="english">English</option>
-                <option value="filipino">Filipino</option>
-              </select>
-            </div>
-            <div>
-              <label for="modeSelect">Interview Depth</label>
-              <select id="modeSelect">
-                <option value="3">Quick Mode (3 rounds)</option>
-                <option value="6">Deep Mode (6 rounds)</option>
-              </select>
+            <label>Don'ts / Forbidden Claims</label>
+            <input type="text" id="affDonts" placeholder="e.g. no 'link in bio', no fake countdown, no medical claims" />
+            <label>Product Details / Label Text</label>
+            <textarea id="productDetails" placeholder="Paste specs or drop product screenshots below..."></textarea>
+            <div class="drop-zone">
+              <label style="margin:0; cursor:pointer;">📎 Upload Product / Creator Center Screenshots (up to 3)
+                <input type="file" id="affImages" accept="image/*" multiple style="display:none;" onchange="handleImageUpload(this, 'aff')" />
+              </label>
+              <div id="affThumbs" class="thumbs"></div>
             </div>
           </div>
 
-          <div class="row" style="margin-top:14px;">
+          <div class="row" style="margin-top:8px;">
+            <div><label>Language</label><select id="langSelect"><option value="taglish">Taglish</option><option value="english">English</option><option value="filipino">Filipino</option></select></div>
+            <div><label>Style</label><select id="styleSelect"><option value="story">Story-based</option><option value="value">Pure value</option></select></div>
+            <div><label>Format</label><select id="formatSelect"><option value="full">Full script</option><option value="bullets">Bullet points</option></select></div>
+            <div><label>Depth</label><select id="modeSelect"><option value="3">Quick (3 rounds)</option><option value="6">Deep (6 rounds)</option></select></div>
+          </div>
+
+          <div class="row" style="margin-top:8px;">
+            <div><label>Scripts Count (Skip Interview)</label><select id="countSelect"><option value="1">1 Script</option><option value="3">3 Scripts</option><option value="5">5 Scripts</option></select></div>
+            <div><label>Variation Mode</label><select id="varModeSelect"><option value="angles">Different angles</option><option value="hooks_only">Hook-only (1 shared body)</option></select></div>
+            <div><label>Series Prefix (Optional)</label><input type="text" id="seriesInput" placeholder="e.g. Day 12 of..." /></div>
+          </div>
+
+          <div class="row" style="margin-top:12px;">
             <button class="btn" onclick="startInterview()">Interview me</button>
             <button class="btn secondary" onclick="skipToScript()">Write scripts (no interview)</button>
+            <button class="btn ghost" onclick="runBatch()">Batch (1 per line)</button>
           </div>
         </div>
 
         <div id="interviewCard" class="card" style="display:none;">
           <div class="eyebrow" id="roundLabel">Round 1 of 3</div>
-          <h2 id="questionText">Question goes here...</h2>
+          <h2 id="questionText">Question...</h2>
           <div id="optionsContainer" class="option-list"></div>
-          <div class="row" style="margin-top:10px;">
+          <div class="row" style="margin-top:8px;">
             <input type="text" id="customAnswer" placeholder="Or type your own answer..." />
             <button class="btn secondary" style="flex:0;" onclick="submitCustomAnswer()">Send</button>
           </div>
         </div>
 
         <div id="scriptCard" class="card" style="display:none;">
+          <div id="scriptMultiTabs" class="script-tabs"></div>
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
             <div>
               <div class="eyebrow" id="scriptMeta">READY ✓</div>
               <h2 id="scriptTitle">Generated Script</h2>
             </div>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button class="btn small secondary" id="refreshScriptBtn" onclick="refreshCurrentScript()">↻ Refresh / Improve</button>
+              <button class="btn small secondary" id="refreshScriptBtn" onclick="refreshCurrentScript()">↻ Improve</button>
+              <button class="btn small secondary" onclick="generateMoreVersions(3)">+3 Versions</button>
               <button class="btn small secondary" onclick="copyMarkdown()">Copy .md</button>
-              <button class="btn small secondary" onclick="downloadMarkdown()">Download .md</button>
-              <button class="btn small" onclick="saveCurrentScript()">Save &amp; Send to Board</button>
+              <button class="btn small secondary" onclick="downloadMarkdown()">.md</button>
+              <button class="btn small" onclick="saveCurrentScript()">Save to Board</button>
             </div>
           </div>
           <div id="scriptBody"></div>
-          <div class="qa-box" id="shopQaBox" style="display:none;">
+          <div class="box qa-box" id="shopQaBox" style="display:none;">
             <div class="script-label">Pre-Publish Shop QA Checklist</div>
-            <label><input type="checkbox" class="qa-check" /> Paid partnership / affiliate disclosure toggle enabled</label>
+            <label><input type="checkbox" class="qa-check" /> Paid partnership / affiliate disclosure toggle ON</label>
             <label><input type="checkbox" class="qa-check" /> All [check] claims, prices, and voucher terms verified</label>
-            <label><input type="checkbox" class="qa-check" /> Seller rating, stock, and COD/return rules checked</label>
-            <label><input type="checkbox" class="qa-check" /> Captions stay inside safe zone (clear of bottom cart UI)</label>
+            <label><input type="checkbox" class="qa-check" /> Seller rating &amp; COD/return rules checked</label>
+            <label><input type="checkbox" class="qa-check" /> Captions stay clear of bottom cart safe zone</label>
           </div>
         </div>
       </div>
@@ -460,136 +208,152 @@
       <div>
         <div class="card">
           <div class="eyebrow">Live Log</div>
-          <h2>Agent Memory &amp; Interview Notes</h2>
-          <p class="muted" style="margin-bottom:12px;">Tracks what the agent pulled from your profile and each interview round.</p>
-          <div id="liveLog">
-            <div class="log-item"><strong>Ready</strong>Connected to your secure Cloudflare Worker proxy.</div>
-          </div>
+          <h2>Agent Memory &amp; Notes</h2>
+          <div id="liveLog"><div class="log-item"><strong>Ready</strong>All 3 phases active on Cloudflare Worker.</div></div>
         </div>
-
         <div class="card">
-          <div class="eyebrow">Active Profile Snapshot</div>
+          <div class="eyebrow">Active Profile &amp; Persona</div>
           <div id="profileSnapshot" class="muted" style="font-size:12px;"></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- REVIEW MY SCRIPT -->
-  <section id="view-review" class="view">
-    <div class="card">
-      <div class="eyebrow">Selective Line Fixes</div>
-      <h1>Review My Script</h1>
-      <p class="muted">Paste a rough draft. Keeps what already sounds like you (<strong>KEEP</strong>) and only flags lines that hurt retention or sound generic (<strong>FIX</strong>).</p>
-      <label for="reviewInput">Your draft script</label>
-      <textarea id="reviewInput" style="min-height:130px;" placeholder="Paste your draft script here..."></textarea>
-      <div class="row" style="margin-top:10px;">
-        <div>
-          <label for="reviewLang">Language</label>
-          <select id="reviewLang">
-            <option value="taglish">Taglish</option>
-            <option value="english">English</option>
-            <option value="filipino">Filipino</option>
-          </select>
-        </div>
-        <div style="display:flex; align-items:flex-end;">
-          <button class="btn" id="reviewBtn" onclick="runReview()">Review draft</button>
-        </div>
-      </div>
-    </div>
-
-    <div id="reviewOutput" class="card" style="display:none;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
-        <div>
-          <div class="eyebrow">Line-by-Line Notes</div>
-          <h2 id="reviewSummary">Review Ready</h2>
-        </div>
-        <button class="btn small secondary" onclick="copyPolishedReview()">Copy Polished Version</button>
-      </div>
-      <div id="reviewItems"></div>
-      <div class="script-block" style="margin-top:12px;">
-        <div class="script-label">Polished Draft</div>
-        <div id="reviewPolished" style="white-space:pre-wrap; font-size:13px;"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- IDEA VARIATIONS -->
+  <!-- 2. IDEAS & BANK -->
   <section id="view-ideas" class="view">
-    <div class="card">
-      <div class="eyebrow">Idea Engine · 1 → 10</div>
-      <h1>Idea Variations</h1>
-      <p class="muted">Turn one topic into 10 distinct short-form formats. Hit <strong>Refresh / More Ideas</strong> to force brand-new, sharper angles without repeating old ones.</p>
-      <label for="varInput">Base idea or topic</label>
-      <input type="text" id="varInput" placeholder="e.g. Budget coffee setup at home" />
-      <div class="row" style="margin-top:10px;">
-        <div>
-          <label for="varLang">Language</label>
-          <select id="varLang">
-            <option value="taglish">Taglish</option>
-            <option value="english">English</option>
-            <option value="filipino">Filipino</option>
-          </select>
+    <div class="grid-2">
+      <div class="card">
+        <div class="eyebrow">03 · Idea Variations (1 → 10)</div>
+        <h1>One idea → 10 angles</h1>
+        <label>Base idea or topic</label>
+        <input type="text" id="varInput" placeholder="e.g. Budget coffee setup at home" />
+        <div class="row" style="margin-top:8px;">
+          <select id="varLang"><option value="taglish">Taglish</option><option value="english">English</option><option value="filipino">Filipino</option></select>
+          <button class="btn" id="varBtn" onclick="runVariations(false)">Generate 10</button>
+          <button class="btn secondary" id="varRefreshBtn" style="display:none;" onclick="runVariations(true)">↻ More Ideas</button>
         </div>
-        <div style="display:flex; align-items:flex-end; gap:8px;">
-          <button class="btn" id="varBtn" onclick="runVariations(false)">Generate 10 Angles</button>
-          <button class="btn secondary" id="varRefreshBtn" style="display:none;" onclick="runVariations(true)">↻ Refresh / More Ideas</button>
-        </div>
+        <div id="varGrid" class="var-grid" style="margin-top:12px;"></div>
       </div>
-    </div>
-    <div id="varOutput" style="display:none;">
-      <div id="varGrid" class="var-grid"></div>
-    </div>
-  </section>
 
-  <!-- PROFILE & TEACH -->
-  <section id="view-profile" class="view">
-    <div class="card">
-      <div class="eyebrow">One-Time Setup</div>
-      <h1>My Profile &amp; Teach Rules</h1>
-      <p class="muted">Saved only in this browser's localStorage and injected into every prompt.</p>
-      <label>Creator Name / Niche</label>
-      <input type="text" id="pNiche" />
-      <label>Personal Story &amp; Real Numbers</label>
-      <textarea id="pStory"></textarea>
-      <label>Tone &amp; Language Rules</label>
-      <textarea id="pTone"></textarea>
-      <label>Target Persona (Dream Follower / Ideal Client / Buyer Profile)</label>
-      <textarea id="pPersona"></textarea>
-      <label>Offer / Lead Magnet CTA</label>
-      <input type="text" id="pOffer" />
-      <label>Sample Scripts (2–3 old scripts so it matches your voice)</label>
-      <textarea id="pSamples" style="min-height:110px;"></textarea>
-      <label>Teach Rules (notes from analytics &amp; winners)</label>
-      <textarea id="pTeach"></textarea>
-      <div class="row" style="margin-top:14px;">
-        <button class="btn" onclick="saveProfile()">Save Profile</button>
-        <button class="btn secondary" onclick="exportData()">Export JSON Backup</button>
-        <button class="btn ghost" onclick="resetAll()">Reset Demo Data</button>
+      <div class="card">
+        <div class="eyebrow">03 · Idea Bank (Journal → Moments)</div>
+        <h2>Brain Dump Extractor</h2>
+        <p class="muted">Paste messy journal entries or weekly notes. Extracts filmable moments with their raw why.</p>
+        <textarea id="journalInput" style="min-height:110px; margin-top:8px;" placeholder="Tuesday: hindi ako nakapag-workout ulit. Nakita ko yung sapatos ko sa tabi ng pinto..."></textarea>
+        <button class="btn" style="margin-top:8px; width:100%;" id="bankBtn" onclick="extractIdeaBank()">Extract Filmable Moments</button>
+        <div id="bankList" style="margin-top:10px;"></div>
       </div>
     </div>
   </section>
 
-  <!-- CONTENT BOARD -->
+  <!-- 3. REVIEW & REPLICATE -->
+  <section id="view-review" class="view">
+    <div class="grid-2">
+      <div class="card">
+        <div class="eyebrow">04 · Review My Script (Tick-to-Apply)</div>
+        <h1>Keep what works. Fix only what you tick.</h1>
+        <textarea id="reviewInput" style="min-height:120px;" placeholder="Paste your draft script here..."></textarea>
+        <div class="row" style="margin-top:8px;">
+          <select id="reviewLang"><option value="taglish">Taglish</option><option value="english">English</option><option value="filipino">Filipino</option></select>
+          <button class="btn" id="reviewBtn" onclick="runReview()">Review Draft</button>
+        </div>
+        <div id="reviewOutput" style="display:none; margin-top:12px;">
+          <div id="reviewItems"></div>
+          <button class="btn small" style="margin-top:8px;" onclick="applySelectedFixes()">Apply Ticked Fixes Only</button>
+          <div id="reviewFinalBox" class="box" style="display:none; white-space:pre-wrap;"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="eyebrow">04 · Replicate a Video (Structure, Not Words)</div>
+        <h2>Beat-by-Beat: Theirs vs. Yours</h2>
+        <p class="muted">Paste a video's transcript, captions, or beats + your own topic. Copies the pacing, replaces every line with your story.</p>
+        <label>Reference video transcript / beats</label>
+        <textarea id="repRef" placeholder="Paste the video's spoken lines or captions..."></textarea>
+        <label>Your topic / angle</label>
+        <input type="text" id="repTopic" placeholder="e.g. Staying consistent with 20-min workouts" />
+        <button class="btn" style="margin-top:10px; width:100%;" id="repBtn" onclick="runReplicate()">Break Down &amp; Rewrite</button>
+        <div id="repOutput" style="margin-top:10px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. PERSONA, PROFILE & KNOWLEDGE GRAPH -->
+  <section id="view-persona" class="view">
+    <div class="grid-2">
+      <div>
+        <div class="card">
+          <div class="eyebrow">05 · My Profile &amp; Teach Rules</div>
+          <h1>It learns you, once.</h1>
+          <label>Creator Name / Niche</label><input type="text" id="pNiche" />
+          <label>Personal Story &amp; Real Numbers</label><textarea id="pStory"></textarea>
+          <label>Tone &amp; Language Rules</label><textarea id="pTone"></textarea>
+          <label>Offer / Lead Magnet CTA</label><input type="text" id="pOffer" />
+          <label>Sample Scripts (2–3 old scripts)</label><textarea id="pSamples"></textarea>
+          <label>Teach Rules (analytics &amp; winner notes)</label><textarea id="pTeach"></textarea>
+          <div class="row" style="margin-top:10px;">
+            <button class="btn" onclick="saveProfile()">Save Profile</button>
+            <button class="btn secondary" onclick="exportData()">Export JSON</button>
+            <button class="btn ghost" onclick="resetAll()">Reset</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="eyebrow">05 · Knowledge Graph</div>
+          <h2>Everything it knows about you</h2>
+          <svg id="knowledgeGraph" width="100%" height="210" style="background:var(--bg); border:1px solid var(--border); border-radius:8px;"></svg>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <div class="eyebrow">05 · Dream Follower / Buyer Profile</div>
+          <h2>Structured Persona Card</h2>
+          <label>Persona Name</label><input type="text" id="perName" placeholder="e.g. Tired Tina / Budget Buyer Ben" />
+          <label>Who they are</label><input type="text" id="perWho" placeholder="e.g. Working mom of 2, 30s, WFH" />
+          <label>Core Tension</label><input type="text" id="perTension" placeholder="e.g. Gusto magbawas, walang oras" />
+          <label>Exact Words They Use</label><input type="text" id="perWords" placeholder='e.g. "pagod na ako", "next week na lang"' />
+          <button class="btn small" style="margin-top:10px;" onclick="saveProfile()">Save Persona</button>
+        </div>
+
+        <div class="card">
+          <div class="eyebrow">05 · Talk to Your Persona</div>
+          <h2>Test Hooks &amp; Objections Before Filming</h2>
+          <div id="personaChat" class="chat-box">
+            <div class="msg bot">Drop a hook or product pitch below. I'll react as your Dream Follower / Buyer.</div>
+          </div>
+          <div class="row">
+            <input type="text" id="personaMsg" placeholder='e.g. Would you stop for: "Nag-quit ka by week 2?"' />
+            <button class="btn small" style="flex:0;" onclick="talkToPersona()">Test</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. CONTENT BOARD (6 COLUMNS) -->
   <section id="view-board" class="view">
-    <div style="margin-bottom:14px;">
-      <div class="eyebrow">Pipeline</div>
+    <div style="margin-bottom:12px;">
+      <div class="eyebrow">07 · Funnel-Aware Pipeline</div>
       <h1>Content Board</h1>
+      <p class="muted">Track across TOF, MOF, BOF, Affiliate, Filmed, and Posted. Posted cards include the one-tap <strong>"It went viral"</strong> remix button.</p>
     </div>
     <div class="board">
-      <div class="col"><h3>Idea</h3><div id="col-idea"></div></div>
-      <div class="col"><h3>Drafted</h3><div id="col-drafted"></div></div>
+      <div class="col"><h3>TOF (Reach)</h3><div id="col-tof"></div></div>
+      <div class="col"><h3>MOF (Trust)</h3><div id="col-mof"></div></div>
+      <div class="col"><h3>BOF</h3><div id="col-bof"></div></div>
+      <div class="col"><h3>Affiliate</h3><div id="col-affiliate"></div></div>
       <div class="col"><h3>Filmed</h3><div id="col-filmed"></div></div>
       <div class="col"><h3>Posted</h3><div id="col-posted"></div></div>
     </div>
   </section>
 
-  <!-- SAVED SCRIPTS -->
+  <!-- 6. SAVED SCRIPTS -->
   <section id="view-saved" class="view">
     <div class="card">
-      <div class="eyebrow">Library</div>
+      <div class="eyebrow">07 · Library</div>
       <h1>Saved Scripts</h1>
-      <input type="text" id="searchSaved" placeholder="Search saved scripts..." oninput="renderSaved()" style="margin:10px 0 14px;" />
+      <input type="text" id="searchSaved" placeholder="Search saved scripts..." oninput="renderSaved()" style="margin:8px 0 12px;" />
       <div id="savedList"></div>
     </div>
   </section>
@@ -597,40 +361,44 @@
 
 <script>
   const WORKER_URL = "https://script-room-proxy.moneyfvk.workers.dev";
-  const STORAGE_KEY = "personal_script_room_v4";
+  const STORAGE_KEY = "personal_script_room_v5_all";
 
   const SYSTEM_PROMPTS = {
-    reach: "You are REACH (TOF). Find ONE specific moment, before state, concrete numbers, and tension. Output strictly valid JSON.",
-    trust: "You are TRUST (MOF). Teach ONE repeatable method with proof and a clear bridge to the creator's offer/lead magnet. Output strictly valid JSON.",
-    affiliate: "You are a senior TikTok Shop affiliate scriptwriter for Filipino creators (BOF). Ban 'Hey guys', 'Welcome back', and 'link in bio' for shop scripts. Lead with a 0-1s visual move + 1-3s hook stack, then 5-beat commerce pacing (Hook Stack, Demo & Proof, Objection & Caveat, Skip-This-If Honesty, Basket CTA + Re-hook). Respect forbidden claims ('donts'). Never invent prices, specs, or results; tag unverified claims with [check]. Output strictly valid JSON."
+    reach: "You are Thirdy (REACH / TOF). Find ONE specific moment, before state, concrete numbers, and tension. Output strictly valid JSON.",
+    trust: "You are Fel (TRUST / MOF). Teach ONE repeatable method with proof and a clear bridge to the creator's offer/lead magnet. Output strictly valid JSON.",
+    affiliate: "You are Eri (AFFILIATE / BOF) for Filipino TikTok Shop/Shopee/Lazada creators. Ban 'Hey guys', 'Welcome back', and 'link in bio'. Use 5-beat commerce pacing + 7-beat buyer callout/demo/proof/CTA. Never invent prices/specs; mark unverified claims with [check]. Output strictly valid JSON."
   };
 
   let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {
     demoMode: false,
     profile: {
-      niche: "Busy creators & builders",
+      niche: "Tech, coffee & practical creator systems",
       story: "Started from zero with limited time, tested short-form systems after work.",
       tone: "Taglish, direct, practical, zero fluff. Never say 'Hey guys'.",
-      persona: "Creators who stare at a blank page and quit by week 2.",
       offer: "Comment SCRIPT for the free template.",
       samples: "",
       teach: "Open directly on the moment. Keep hooks under 12 words."
+    },
+    persona: {
+      name: "Busy Builder Ben",
+      who: "Working professional, 25-38, wants practical wins without wasting time",
+      tension: "Gusto ng consistent results pero kulang sa oras at pagod sa trabaho",
+      words: '"sulit ba talaga?", "baka sayang pera", "next week na lang"'
     },
     scripts: []
   };
 
   let activeRoom = "reach";
-  let session = { round: 0, maxRounds: 3, idea: "", language: "taglish", answers: [], currentScript: null, revision: 0 };
-  let lastPolishedReview = "";
+  let uploadedImages = { aff: [] };
+  let session = { round: 0, maxRounds: 3, idea: "", language: "taglish", answers: [], scriptsBatch: [], activeIdx: 0, revision: 0, editor: "CapCut" };
+  let reviewData = null;
   let seenVariations = [];
 
   function persist() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
 
   function toggleDemoMode() {
-    state.demoMode = !state.demoMode;
-    persist();
-    refreshUI();
-    addLog("Mode Switched", state.demoMode ? "Demo Mode (offline mocks)" : "Worker Live (Cloudflare proxy)");
+    state.demoMode = !state.demoMode; persist(); refreshUI();
+    addLog("Mode Switched", state.demoMode ? "Demo Mode (offline)" : "Worker Live (Cloudflare + Groq)");
   }
 
   function switchTab(tab, el) {
@@ -641,6 +409,7 @@
     if (btn) btn.classList.add("active");
     if (tab === "board") renderBoard();
     if (tab === "saved") renderSaved();
+    if (tab === "persona") renderKnowledgeGraph();
   }
 
   function selectRoom(room) {
@@ -657,32 +426,35 @@
     el.prepend(div);
   }
 
-  function getAffiliateContext() {
-    return {
-      platform: document.getElementById("affPlatform").value,
-      target_length: document.getElementById("affLength").value,
-      proof_type: document.getElementById("affProof").value,
-      primary_keyword: document.getElementById("affKeyword").value.trim(),
-      price_note: document.getElementById("affPrice").value.trim(),
-      main_objection: document.getElementById("affObjection").value.trim(),
-      donts: document.getElementById("affDonts").value.trim(),
-      product_details: document.getElementById("productDetails").value.trim()
-    };
+  function handleImageUpload(input, key) {
+    uploadedImages[key] = [];
+    const thumbs = document.getElementById(key + "Thumbs");
+    thumbs.innerHTML = "";
+    [...input.files].slice(0, 3).forEach(file => {
+      const reader = new FileReader();
+      reader.onload = e => {
+        uploadedImages[key].push(e.target.result);
+        const img = document.createElement("img");
+        img.src = e.target.result;
+        thumbs.appendChild(img);
+      };
+      reader.readAsDataURL(file);
+    });
   }
 
   function refreshUI() {
-    document.getElementById("pNiche").value = state.profile.niche;
-    document.getElementById("pStory").value = state.profile.story;
-    document.getElementById("pTone").value = state.profile.tone;
-    document.getElementById("pPersona").value = state.profile.persona;
-    document.getElementById("pOffer").value = state.profile.offer;
-    document.getElementById("pSamples").value = state.profile.samples;
-    document.getElementById("pTeach").value = state.profile.teach;
-    document.getElementById("profileSnapshot").innerHTML = `
-      <strong>Niche:</strong> ${state.profile.niche}<br/>
-      <strong>Persona:</strong> ${state.profile.persona}<br/>
-      <strong>Offer:</strong> ${state.profile.offer}
-    `;
+    const p = state.profile, per = state.persona;
+    document.getElementById("pNiche").value = p.niche || "";
+    document.getElementById("pStory").value = p.story || "";
+    document.getElementById("pTone").value = p.tone || "";
+    document.getElementById("pOffer").value = p.offer || "";
+    document.getElementById("pSamples").value = p.samples || "";
+    document.getElementById("pTeach").value = p.teach || "";
+    document.getElementById("perName").value = per.name || "";
+    document.getElementById("perWho").value = per.who || "";
+    document.getElementById("perTension").value = per.tension || "";
+    document.getElementById("perWords").value = per.words || "";
+    document.getElementById("profileSnapshot").innerHTML = `<strong>Niche:</strong> ${p.niche}<br/><strong>Persona:</strong> ${per.name} — ${per.tension}<br/><strong>Offer:</strong> ${p.offer}`;
     const btn = document.getElementById("modeToggleBtn");
     btn.textContent = state.demoMode ? "DEMO MODE" : "WORKER LIVE";
     btn.className = state.demoMode ? "badge keep" : "badge fix";
@@ -690,355 +462,397 @@
 
   function saveProfile() {
     state.profile = {
-      niche: document.getElementById("pNiche").value,
-      story: document.getElementById("pStory").value,
-      tone: document.getElementById("pTone").value,
-      persona: document.getElementById("pPersona").value,
-      offer: document.getElementById("pOffer").value,
-      samples: document.getElementById("pSamples").value,
-      teach: document.getElementById("pTeach").value
+      niche: document.getElementById("pNiche").value, story: document.getElementById("pStory").value,
+      tone: document.getElementById("pTone").value, offer: document.getElementById("pOffer").value,
+      samples: document.getElementById("pSamples").value, teach: document.getElementById("pTeach").value
     };
-    persist(); refreshUI(); addLog("Profile Updated", "Your voice and persona rules are saved locally.");
+    state.persona = {
+      name: document.getElementById("perName").value, who: document.getElementById("perWho").value,
+      tension: document.getElementById("perTension").value, words: document.getElementById("perWords").value
+    };
+    persist(); refreshUI(); renderKnowledgeGraph(); addLog("Saved", "Profile & Persona updated.");
   }
 
   function exportData() {
-    const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
     const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "personal-script-room-backup.json";
-    a.click();
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }));
+    a.download = "personal-script-room-backup.json"; a.click();
   }
+  function resetAll() { if (confirm("Reset all local data?")) { localStorage.removeItem(STORAGE_KEY); location.reload(); } }
 
-  function resetAll() {
-    if (!confirm("Reset all local data?")) return;
-    localStorage.removeItem(STORAGE_KEY);
-    location.reload();
-  }
-
-  async function callWorker(promptText) {
+  async function callWorker(promptText, images = []) {
     const res = await fetch(WORKER_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ prompt: promptText })
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ prompt: promptText, images })
     });
     if (!res.ok) throw new Error(`Worker HTTP ${res.status}`);
     const data = await res.json();
     if (data.error) throw new Error(data.error.message || JSON.stringify(data.error));
-    const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
+    const raw = (data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}").replace(/^```json|```$/g, "").trim();
     return JSON.parse(raw);
+  }
+
+  function getWriteOptions() {
+    return {
+      language: document.getElementById("langSelect").value,
+      style: document.getElementById("styleSelect").value,
+      format: document.getElementById("formatSelect").value,
+      count: parseInt(document.getElementById("countSelect").value, 10),
+      varMode: document.getElementById("varModeSelect").value,
+      series: document.getElementById("seriesInput").value.trim(),
+      aff: {
+        platform: document.getElementById("affPlatform").value,
+        length: document.getElementById("affLength").value,
+        proof: document.getElementById("affProof").value,
+        keyword: document.getElementById("affKeyword").value.trim(),
+        price: document.getElementById("affPrice").value.trim(),
+        objection: document.getElementById("affObjection").value.trim(),
+        donts: document.getElementById("affDonts").value.trim(),
+        details: document.getElementById("productDetails").value.trim()
+      }
+    };
   }
 
   function startInterview() {
     const idea = document.getElementById("ideaInput").value.trim();
-    if (!idea) return alert("Drop a 1-line idea first!");
-    session = { round: 1, maxRounds: parseInt(document.getElementById("modeSelect").value, 10), idea, language: document.getElementById("langSelect").value, answers: [], currentScript: null, revision: 0 };
+    if (!idea) return alert("Drop an idea first!");
+    session = { round: 1, maxRounds: parseInt(document.getElementById("modeSelect").value, 10), idea, language: document.getElementById("langSelect").value, answers: [], scriptsBatch: [], activeIdx: 0, revision: 0, editor: "CapCut" };
     document.getElementById("scriptCard").style.display = "none";
     document.getElementById("liveLog").innerHTML = "";
-    addLog("Session Started", `${activeRoom.toUpperCase()} · ${session.language} · ${session.maxRounds} rounds`);
-    runTurn(false, false);
+    addLog("Interview Started", `${activeRoom.toUpperCase()} · ${session.maxRounds} rounds`);
+    runTurn(false, false, 1);
   }
 
   function skipToScript() {
     const idea = document.getElementById("ideaInput").value.trim();
-    if (!idea) return alert("Drop a 1-line idea first!");
-    session = { round: 99, maxRounds: parseInt(document.getElementById("modeSelect").value, 10), idea, language: document.getElementById("langSelect").value, answers: [], currentScript: null, revision: 0 };
+    if (!idea && uploadedImages.aff.length === 0) return alert("Drop an idea or upload a product screenshot first!");
+    const opts = getWriteOptions();
+    session = { round: 99, maxRounds: 3, idea: idea || "Product from uploaded screenshot", language: opts.language, answers: [], scriptsBatch: [], activeIdx: 0, revision: 0, editor: "CapCut" };
     document.getElementById("interviewCard").style.display = "none";
-    runTurn(true, false);
+    runTurn(true, false, opts.count);
+  }
+
+  async function runBatch() {
+    const lines = document.getElementById("ideaInput").value.split("\n").map(x => x.trim()).filter(Boolean);
+    if (lines.length < 2) return alert("Paste 2 or more ideas (one per line) for Batch mode.");
+    const opts = getWriteOptions();
+    session = { round: 99, maxRounds: 3, idea: lines.join(" | "), language: opts.language, answers: [], scriptsBatch: [], activeIdx: 0, revision: 0, editor: "CapCut" };
+    addLog("Batch Started", `Drafting ${lines.length} ideas...`);
+    for (let i = 0; i < lines.length; i++) {
+      session.idea = lines[i];
+      await runTurn(true, false, 1, true);
+    }
+    renderActiveScript();
   }
 
   async function refreshCurrentScript() {
-    if (!session.currentScript) return;
+    if (!session.scriptsBatch.length) return;
     session.revision++;
     const btn = document.getElementById("refreshScriptBtn");
     btn.disabled = true; btn.textContent = "↻ Improving...";
-    await runTurn(true, true);
-    btn.disabled = false; btn.textContent = "↻ Refresh / Improve";
+    await runTurn(true, true, 1);
+    btn.disabled = false; btn.textContent = "↻ Improve";
   }
 
-  async function runTurn(forceWrite = false, isImprove = false) {
-    const aff = getAffiliateContext();
+  async function generateMoreVersions(n) {
+    if (!session.scriptsBatch.length) return;
+    addLog("Generating", `+${n} new angles for "${session.idea}"`);
+    await runTurn(true, true, n, true);
+    renderActiveScript();
+  }
+
+  async function runTurn(forceWrite = false, isImprove = false, count = 1, appendToBatch = false) {
+    const opts = getWriteOptions();
+    const imgs = activeRoom === "affiliate" ? uploadedImages.aff : [];
     if (!state.demoMode) {
       try {
-        addLog("Thinking...", isImprove ? `Forcing improved script (rev ${session.revision})` : `Calling Cloudflare Worker (${forceWrite ? "writing script" : "round " + session.round})`);
-        const improveInstruction = isImprove && session.currentScript
-          ? `\nIMPROVE MODE (Revision #${session.revision}): Previous hook was "${session.currentScript.spoken_hook}". Output a noticeably sharper, higher-CTR, non-repeating script.`
-          : "";
-
-        const schemaHint = activeRoom === "affiliate"
-          ? `{"phase":"script","title":"...","frame_0_1s":"...","text_hook":"...","spoken_hook":"...","visual_hook":"...","hook_variants":[{"mechanic":"Demo|Pain|Comparison|Mistake|Review","goal":"2s stop|3s retention","line":"..."}],"demo_proof":"...","skip_if":"...","closing":"...","cta":"...","reply_script":"...","shot_list":[{"beat":"0-3s","framing":"...","action":"...","overlay_safe":"...","sfx":"..."}],"edit_guide":"...","check_flags":["..."],"seo_package":{"keywords":["..."],"caption":"...","hashtags":["#..."],"disclosure_note":"..."}}`
-          : `{"phase":"script","title":"...","text_hook":"...","spoken_hook":"...","visual_hook":"...","follow_up":"...","value":"...","closing":"...","cta":"...","shot_list":[{"beat":"...","framing":"...","action":"...","overlay_safe":"...","sfx":"..."}],"edit_guide":"...","check_flags":["..."]}`;
+        addLog("Thinking...", isImprove ? `Improving (rev ${session.revision})` : (forceWrite ? `Writing ${count} script(s)` : `Round ${session.round}`));
+        const prevHook = session.scriptsBatch[session.activeIdx]?.spoken_hook || "";
+        const improveNote = isImprove && prevHook ? `\nIMPROVE MODE: Do NOT repeat "${prevHook}". Make hooks sharper, higher-CTR, and fresher.` : "";
+        const multiHint = count > 1
+          ? `Return JSON: {"phase":"scripts","scripts":[{...exactly ${count} script objects...}]}. Mode: ${opts.varMode === "hooks_only" ? "Same body, different hooks" : "Different angles"}.`
+          : `Return JSON: {"phase":"script","title":"...","text_hook":"...","spoken_hook":"...","visual_hook":"...","follow_up":"...","value":"...","skip_if":"...","closing":"...","cta":"...","reply_script":"...","shot_list":[{"beat":"0-3s","framing":"...","action":"...","overlay_safe":"...","sfx":"..."}],"edit_guides":{"CapCut":"...","Premiere Pro":"...","Descript":"...","Human/AI Editor":"..."},"check_flags":["..."],"seo_package":{"keywords":["..."],"caption":"...","hashtags":["#..."],"disclosure_note":"..."}}`;
 
         const prompt = `${SYSTEM_PROMPTS[activeRoom]}
 Profile: ${JSON.stringify(state.profile)}
-Language: ${session.language}
+Persona: ${JSON.stringify(state.persona)}
+Options: ${JSON.stringify({ language: opts.language, style: opts.style, format: opts.format, series: opts.series })}
+${activeRoom === "affiliate" ? `Affiliate Brief: ${JSON.stringify(opts.aff)}` : ""}
 Idea: ${session.idea}
-${activeRoom === "affiliate" ? `Affiliate Brief: ${JSON.stringify(aff)}` : ""}
-Round: ${session.round} of ${session.maxRounds}. force_write=${forceWrite}.
-Answers so far: ${JSON.stringify(session.answers)}${improveInstruction}
-If round <= maxRounds and not force_write, return JSON: {"phase":"interview","question":"...","options":["...","...","..."]}.
-Otherwise return JSON: ${schemaHint}.`;
-        const parsed = await callWorker(prompt);
+Round: ${session.round}/${session.maxRounds}. force_write=${forceWrite}. Answers: ${JSON.stringify(session.answers)}${improveNote}
+${!forceWrite && session.round <= session.maxRounds ? 'Return JSON: {"phase":"interview","question":"...","options":["...","...","..."]}.' : multiHint}`;
+
+        const parsed = await callWorker(prompt, imgs);
         if (parsed.phase === "interview" && !isImprove) return renderQuestion(parsed);
-        return renderScript(parsed);
+        const list = parsed.scripts || [parsed];
+        const mapped = list.map((s, idx) => ({ ...s, id: Date.now() + idx, room: activeRoom, language: opts.language, status: activeRoom === "reach" ? "tof" : activeRoom === "trust" ? "mof" : "affiliate" }));
+        if (appendToBatch) { session.scriptsBatch.push(...mapped); session.activeIdx = session.scriptsBatch.length - 1; }
+        else { session.scriptsBatch = mapped; session.activeIdx = 0; }
+        return renderActiveScript();
       } catch (err) {
-        addLog("Worker Error (showing Demo fallback)", err.message);
+        addLog("Worker Error (Demo fallback)", err.message);
       }
     }
 
     if (!forceWrite && session.round <= session.maxRounds) {
-      renderQuestion({
-        question: "What proof or buyer objection should this video resolve first?",
-        options: ["Show physical demo & edge/fit", "Answer COD/voucher/price question", "Clarify who should skip this"]
-      });
-    } else {
-      renderScript({
-        title: `${aff.primary_keyword || session.idea} (${aff.target_length})`,
-        frame_0_1s: "Hand enters frame holding the item mid-motion; zero intro title cards.",
-        text_hook: aff.primary_keyword || "Sulit ba sa actual gamit?",
-        spoken_hook: `Kung ${aff.main_objection || "pagod ka na sa palpak na gamit"}, unahin mo munang makita 'to.`,
-        visual_hook: `${aff.proof_type} showing clear results in seconds 1-3.`,
-        hook_variants: [
-          { mechanic: "Demo", goal: "2s stop", line: `Ganito ko ginagamit yung ${session.idea} bago mag-almusal.` },
-          { mechanic: "Comparison", goal: "3s retention", line: `Bakit mas ok 'to kaysa sa generic na nakita ko [check]?` },
-          { mechanic: "Mistake", goal: "CTR", line: `Ito yung 1 pagkakamali kapag bumibili ng ${aff.primary_keyword || "ganitong item"}.` }
-        ],
-        demo_proof: `Real usage notes: ${aff.product_details || "[check specs/materials]"}. Price/voucher note: ${aff.price_note || "[check]"}.`,
-        skip_if: "Skip mo 'to kung kailangan mo ng industrial/heavy-duty specs na hindi nakalista [check].",
-        closing: "Malinaw ang gamit kung sakto sa routine mo.",
-        cta: `Tap the yellow basket on ${aff.platform} para i-check yung current voucher at COD terms [check].`,
-        reply_script: `Replying to comment: "${aff.main_objection || "Matibay ba 'to?"}" — Eto yung actual demo; i-check mo lang din yung [check] seller rating bago mag-checkout.`,
-        shot_list: [
-          { beat: "0-3s Hook Stack", framing: "Close-up", action: "Action starts immediately", overlay_safe: "Top/mid-center keyword", sfx: "Crisp cut / click" },
-          { beat: "3-15s Proof", framing: "Medium", action: "Show real use + caveat", overlay_safe: "Upper-middle callout", sfx: "Natural room audio" },
-          { beat: "15-25s Basket CTA", framing: "Medium", action: "Point toward basket UI", overlay_safe: "Above bottom bar", sfx: "Soft chime" }
-        ],
-        edit_guide: "CapCut: Cut pauses >0.25s, keep captions above the bottom cart/caption safe zone, match cuts to actions.",
-        check_flags: ["Verify live price/voucher/stock [check]", "Confirm seller rating & disclosure toggle"],
-        seo_package: activeRoom === "affiliate" ? {
-          keywords: [aff.primary_keyword || session.idea, `${aff.platform} PH`, "honest review"],
-          caption: `${aff.primary_keyword || session.idea} — ${aff.proof_type}. ${aff.price_note ? "Check " + aff.price_note : "[check voucher/price]"}.`,
-          hashtags: ["#TikTokShopPH", "#AffiliatePH", "#BudolFindsPH", "#HonestReviewPH"],
-          disclosure_note: "Paid partnership / affiliate commission disclosure required before posting."
-        } : null
-      });
+      return renderQuestion({ question: "Anong exact moment o buyer objection ang uunahin natin?", options: ["Real-life morning routine demo", "Sagot sa price / COD / quality doubt", "No numbers yet — mark [check]"] });
     }
+    const demo = {
+      id: Date.now(), room: activeRoom, language: opts.language, status: activeRoom === "affiliate" ? "affiliate" : "tof",
+      title: (opts.series ? opts.series + " — " : "") + session.idea.slice(0, 42),
+      text_hook: opts.aff.keyword || "Hindi ikaw ang problema.",
+      spoken_hook: `Kung na-stuck ka sa ${session.idea}, unahin mo 'tong makita.`,
+      visual_hook: "Close-up action on frame 1, zero intro fluff.",
+      follow_up: "Real talk: nangyari rin 'to sa akin sa mismong routine ko.",
+      value: opts.format === "bullets" ? "• Point 1: Show actual proof\n• Point 2: Honest trade-off\n• Point 3: Clear next step" : "Show actual proof first, then one honest caveat.",
+      skip_if: "Skip mo 'to kung iba ang kailangan mong specs [check].",
+      closing: "Practical, klaro, walang sabit.",
+      cta: activeRoom === "affiliate" ? `Check yellow basket sa ${opts.aff.platform} [check].` : state.profile.offer,
+      reply_script: `Replying to "${opts.aff.objection || "Worth it ba?"}" — Eto yung actual demo.`,
+      shot_list: [{ beat: "0-3s Hook", framing: "Close-up", action: "Immediate motion", overlay_safe: "Upper-middle", sfx: "Crisp cut" }],
+      edit_guides: { CapCut: "Cut pauses >0.25s, bold captions above cart bar.", "Premiere Pro": "J-cuts on hook, 1080x1920 safe guides.", Descript: "Remove filler words, auto-captions.", "Human/AI Editor": "Prioritize 0-3s visual proof and verify [check] lines." },
+      check_flags: ["Confirm live price/voucher/numbers [check]"],
+      seo_package: activeRoom === "affiliate" ? { keywords: [opts.aff.keyword || session.idea], caption: `Honest review: ${session.idea} [check]`, hashtags: ["#TikTokShopPH", "#AffiliatePH"], disclosure_note: "Enable affiliate disclosure toggle." } : null
+    };
+    if (appendToBatch) { session.scriptsBatch.push(demo); session.activeIdx = session.scriptsBatch.length - 1; }
+    else { session.scriptsBatch = [demo]; session.activeIdx = 0; }
+    renderActiveScript();
   }
 
   function renderQuestion(data) {
     document.getElementById("interviewCard").style.display = "block";
     document.getElementById("roundLabel").textContent = `Round ${session.round} of ${session.maxRounds}`;
     document.getElementById("questionText").textContent = data.question;
-    const container = document.getElementById("optionsContainer");
-    container.innerHTML = "";
+    const c = document.getElementById("optionsContainer"); c.innerHTML = "";
     (data.options || []).forEach(opt => {
-      const btn = document.createElement("button");
-      btn.className = "option-btn";
-      btn.textContent = opt;
-      btn.onclick = () => advanceAnswer(data.question, opt);
-      container.appendChild(btn);
+      const b = document.createElement("button"); b.className = "option-btn"; b.textContent = opt;
+      b.onclick = () => advanceAnswer(data.question, opt); c.appendChild(b);
     });
   }
+  function submitCustomAnswer() { const v = document.getElementById("customAnswer").value.trim(); if (!v) return; document.getElementById("customAnswer").value = ""; advanceAnswer(document.getElementById("questionText").textContent, v); }
+  function advanceAnswer(q, a) { session.answers.push({ q, a }); addLog(`Round ${session.round}`, a); session.round++; runTurn(session.round > session.maxRounds, false, 1); }
 
-  function submitCustomAnswer() {
-    const val = document.getElementById("customAnswer").value.trim();
-    if (!val) return;
-    document.getElementById("customAnswer").value = "";
-    advanceAnswer(document.getElementById("questionText").textContent, val);
-  }
+  function hl(s) { return (s || "").replace(/\[check\]/gi, `<span class="check-flag">[check]</span>`); }
 
-  function advanceAnswer(q, a) {
-    session.answers.push({ q, a });
-    addLog(`Round ${session.round}`, a);
-    session.round++;
-    runTurn(session.round > session.maxRounds, false);
-  }
-
-  function highlightCheck(str) {
-    return (str || "").replace(/\[check\]/gi, `<span class="check-flag">[check]</span>`);
-  }
-
-  function renderScript(s) {
-    session.currentScript = { ...s, id: Date.now(), room: activeRoom, language: session.language, status: "idea" };
+  function renderActiveScript(hookTab = "spoken") {
+    const s = session.scriptsBatch[session.activeIdx]; if (!s) return;
     document.getElementById("interviewCard").style.display = "none";
     document.getElementById("scriptCard").style.display = "block";
-    document.getElementById("shopQaBox").style.display = activeRoom === "affiliate" ? "block" : "none";
-    document.querySelectorAll(".qa-check").forEach(cb => { cb.checked = false; });
-
-    document.getElementById("scriptMeta").textContent = `${activeRoom.toUpperCase()} · ${session.language.toUpperCase()}${session.revision ? " · REV " + session.revision : ""} · READY ✓`;
+    document.getElementById("shopQaBox").style.display = s.room === "affiliate" ? "block" : "none";
+    document.getElementById("scriptMeta").textContent = `${s.room.toUpperCase()} · ${s.language.toUpperCase()} · READY ✓`;
     document.getElementById("scriptTitle").textContent = s.title;
 
-    const shots = (s.shot_list || []).map(x => `<tr><td>${x.beat || ""}</td><td>${x.framing || ""}</td><td>${x.action || ""}</td><td>${x.overlay_safe || ""}</td><td>${x.sfx || ""}</td></tr>`).join("");
-    const flags = (s.check_flags || []).map(f => `<span class="badge fix">${f}</span>`).join(" ");
-    const variantsHtml = (s.hook_variants && s.hook_variants.length)
-      ? `<div class="script-block"><div class="script-label">A/B Hook Variants (Test 1 Variable)</div>${s.hook_variants.map((h, i) => typeof h === "string"
-          ? `<div class="hook-chip"><strong>#${i + 1}:</strong> ${highlightCheck(h)}</div>`
-          : `<div class="hook-chip"><span class="badge fix">${h.mechanic || "Angle"}</span> <span class="muted" style="font-size:11px;">${h.goal || ""}</span><div style="margin-top:4px;">${highlightCheck(h.line || "")}</div></div>`
-        ).join("")}</div>`
-      : "";
-    const seoHtml = s.seo_package
-      ? `<div class="script-block"><div class="script-label">Affiliate SEO &amp; Publishing Package</div><div class="seo-box"><strong>Keywords:</strong> ${(s.seo_package.keywords || []).join(", ")}<br/><strong>Caption:</strong> ${highlightCheck(s.seo_package.caption || "")}<br/><strong>Hashtags:</strong> ${(s.seo_package.hashtags || []).join(" ")}<br/><strong>Disclosure:</strong> ${s.seo_package.disclosure_note || ""}</div></div>`
+    const tabsEl = document.getElementById("scriptMultiTabs");
+    tabsEl.innerHTML = session.scriptsBatch.length > 1
+      ? session.scriptsBatch.map((x, i) => `<button class="hook-tab ${i === session.activeIdx ? "active" : ""}" onclick="session.activeIdx=${i}; renderActiveScript()">Script #${i + 1}</button>`).join("")
       : "";
 
-    const bodyHtml = activeRoom === "affiliate"
-      ? `
-        <div class="script-block"><div class="script-label">0–1s Motion / Frame</div>${highlightCheck(s.frame_0_1s || s.visual_hook)}</div>
-        <div class="script-block"><div class="script-label">1–3s Hook Stack (Overlay + Spoken)</div><strong>Overlay:</strong> ${highlightCheck(s.text_hook)}<br/><strong>Spoken:</strong> ${highlightCheck(s.spoken_hook)}</div>
-        ${variantsHtml}
-        <div class="script-block"><div class="script-label">Demo &amp; Proof</div>${highlightCheck(s.demo_proof || s.follow_up)}</div>
-        <div class="script-block"><div class="script-label">Skip This If (Honesty Guard)</div>${highlightCheck(s.skip_if || s.value)}</div>
-        <div class="script-block"><div class="script-label">Yellow Basket CTA</div>${highlightCheck(s.cta)}</div>
-        <div class="script-block"><div class="script-label">Comment-Reply Follow-Up Script</div>${highlightCheck(s.reply_script || "")}</div>
-      `
-      : `
-        <div class="script-block"><div class="script-label">Text Hook</div>${highlightCheck(s.text_hook)}</div>
-        <div class="script-block"><div class="script-label">Spoken Hook</div>${highlightCheck(s.spoken_hook)}</div>
-        <div class="script-block"><div class="script-label">Visual Hook</div>${highlightCheck(s.visual_hook)}</div>
-        ${variantsHtml}
-        <div class="script-block"><div class="script-label">Follow Up</div>${highlightCheck(s.follow_up)}</div>
-        <div class="script-block"><div class="script-label">Core Value</div>${highlightCheck(s.value)}</div>
-        <div class="script-block"><div class="script-label">Closing</div>${highlightCheck(s.closing)}</div>
-        <div class="script-block"><div class="script-label">CTA</div>${highlightCheck(s.cta)}</div>
-      `;
+    const hookVal = hookTab === "text" ? s.text_hook : hookTab === "visual" ? s.visual_hook : s.spoken_hook;
+    const guides = s.edit_guides || { CapCut: s.edit_guide || "Cut dead air, bold captions." };
+    const activeGuide = guides[session.editor] || Object.values(guides)[0] || "";
+    const shots = (s.shot_list || []).map(x => `<tr><td>${x.beat || ""}</td><td>${x.framing || ""}</td><td>${x.action || ""}</td><td>${x.overlay_safe || ""}</td><td>${x.sfx || ""}</td></tr>`).join("");
+    const seo = s.seo_package ? `<div class="script-block"><div class="script-label">Affiliate SEO Package</div><div class="box"><strong>Keywords:</strong> ${(s.seo_package.keywords||[]).join(", ")}<br/><strong>Caption:</strong> ${hl(s.seo_package.caption)}<br/><strong>Hashtags:</strong> ${(s.seo_package.hashtags||[]).join(" ")}<br/><strong>Disclosure:</strong> ${s.seo_package.disclosure_note||""}</div></div>` : "";
 
     document.getElementById("scriptBody").innerHTML = `
-      ${bodyHtml}
-      <div class="script-block"><div class="script-label">Shot List (Safe-Zone &amp; SFX)</div><table><tr><th>Beat</th><th>Framing</th><th>Action</th><th>Safe-Zone Text</th><th>SFX</th></tr>${shots}</table></div>
-      <div class="script-block"><div class="script-label">Editing Guide</div>${s.edit_guide || ""}</div>
-      ${seoHtml}
-      <div class="script-block"><div class="script-label">[check] Pre-Publish Flags</div>${flags || '<span class="badge keep">No unverified lines</span>'}</div>
+      <div class="script-block">
+        <div class="hook-tabs">
+          <button class="hook-tab ${hookTab==="text"?"active":""}" onclick="renderActiveScript('text')">Text hook</button>
+          <button class="hook-tab ${hookTab==="spoken"?"active":""}" onclick="renderActiveScript('spoken')">Spoken hook</button>
+          <button class="hook-tab ${hookTab==="visual"?"active":""}" onclick="renderActiveScript('visual')">Visual hook</button>
+        </div>
+        <div class="box">${hl(hookVal)}</div>
+      </div>
+      <div class="script-block"><div class="script-label">Follow Up / Setup</div>${hl(s.follow_up)}</div>
+      <div class="script-block"><div class="script-label">Core Value / Demo</div><div style="white-space:pre-wrap;">${hl(s.value)}</div></div>
+      ${s.skip_if ? `<div class="script-block"><div class="script-label">Skip This If (Honesty Guard)</div>${hl(s.skip_if)}</div>` : ""}
+      <div class="script-block"><div class="script-label">Closing &amp; CTA</div>${hl(s.closing)}<br/><strong>CTA:</strong> ${hl(s.cta)}</div>
+      ${s.reply_script ? `<div class="script-block"><div class="script-label">Comment-Reply Follow-Up</div>${hl(s.reply_script)}</div>` : ""}
+      <div class="script-block"><div class="script-label">Shot List (Safe-Zone &amp; SFX)</div><table><tr><th>Beat</th><th>Framing</th><th>Action</th><th>Safe-Zone</th><th>SFX</th></tr>${shots}</table></div>
+      <div class="script-block">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div class="script-label">Editing Guide</div>
+          <select style="width:auto; padding:4px 8px; font-size:11.5px;" onchange="session.editor=this.value; renderActiveScript('${hookTab}')">
+            ${["CapCut","Premiere Pro","Descript","Human/AI Editor"].map(ed => `<option ${session.editor===ed?"selected":""}>${ed}</option>`).join("")}
+          </select>
+        </div>
+        <div class="box">${activeGuide}</div>
+      </div>
+      ${seo}
     `;
-    addLog("Script Ready", s.title);
   }
 
-  async function runReview() {
-    const draft = document.getElementById("reviewInput").value.trim();
-    if (!draft) return alert("Paste a draft script first!");
-    const lang = document.getElementById("reviewLang").value;
-    const btn = document.getElementById("reviewBtn");
-    btn.disabled = true; btn.textContent = "Reviewing...";
-    let result;
+  // IDEAS & BANK
+  async function runVariations(isRefresh) {
+    const idea = document.getElementById("varInput").value.trim(); if (!idea) return alert("Enter a base idea!");
+    const lang = document.getElementById("varLang").value;
+    if (!isRefresh) seenVariations = [];
+    const btn = isRefresh ? document.getElementById("varRefreshBtn") : document.getElementById("varBtn");
+    btn.disabled = true;
+    let res;
     if (!state.demoMode) {
       try {
-        result = await callWorker(`Review this TikTok/short-form draft line by line. KEEP natural/specific lines, FIX weak/generic ones. Language: ${lang}. Draft: ${draft}. Return ONLY JSON: {"summary":"...","items":[{"status":"KEEP","line":"...","note":"...","rewrite":""}],"polished_draft":"..."}.`);
-      } catch (err) { alert("Worker error: " + err.message); }
+        const avoid = isRefresh && seenVariations.length ? ` Do NOT repeat: ${seenVariations.join(" | ")}.` : "";
+        res = await callWorker(`Turn 1 idea into 10 distinct short-form angles (reach, trust, affiliate). Language: ${lang}. Idea: ${idea}.${avoid} Return ONLY JSON: {"variations":[{"format":"...","room":"reach|trust|affiliate","hook":"...","angle":"..."}]}.`);
+      } catch (e) { alert(e.message); }
     }
-    if (!result) {
-      result = { summary: "Tighten opening line.", items: [{ status: "FIX", line: draft.slice(0, 60), note: "Start with action.", rewrite: "Unahin mo yung demo sa first 2 seconds." }], polished_draft: draft };
+    if (!res?.variations) res = { variations: [{ format: "Demo", room: "affiliate", hook: `Sulit ba yung ${idea}?`, angle: "Show 1 real test." }] };
+    res.variations.forEach(v => v.hook && seenVariations.push(v.hook));
+    document.getElementById("varGrid").innerHTML = res.variations.map(v => `
+      <div class="var-card"><div style="display:flex; justify-content:space-between;"><span class="badge fix">${v.format}</span><span class="muted" style="font-size:11px;">${v.room}</span></div><strong>${v.hook}</strong><p class="muted" style="font-size:11.5px;">${v.angle}</p><button class="btn small secondary" style="margin-top:auto;" onclick='useInStudio(${JSON.stringify(v.hook + " — " + v.angle)}, "${v.room}", "${lang}")'>Use in Studio →</button></div>
+    `).join("");
+    document.getElementById("varRefreshBtn").style.display = "inline-block";
+    btn.disabled = false;
+  }
+
+  async function extractIdeaBank() {
+    const txt = document.getElementById("journalInput").value.trim(); if (!txt) return alert("Paste journal notes first!");
+    const btn = document.getElementById("bankBtn"); btn.disabled = true; btn.textContent = "Extracting...";
+    let res;
+    if (!state.demoMode) {
+      try { res = await callWorker(`Extract 3-5 filmable video moments from this journal dump. Return ONLY JSON: {"moments":[{"title":"...","raw_why":"...","room":"reach|trust|affiliate"}]}. Notes: ${txt}`); } catch (e) { alert(e.message); }
     }
-    lastPolishedReview = result.polished_draft || "";
-    document.getElementById("reviewSummary").textContent = result.summary || "Review Complete";
-    document.getElementById("reviewPolished").textContent = lastPolishedReview;
-    document.getElementById("reviewItems").innerHTML = (result.items || []).map(item => `
-      <div class="review-item"><div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:6px;"><span class="badge ${item.status === "KEEP" ? "keep" : "fix"}">${item.status}</span><span class="muted" style="font-size:11.5px;">${item.note || ""}</span></div><div>${item.line || ""}</div>${item.rewrite ? `<div style="margin-top:6px; color:var(--green);">→ ${item.rewrite}</div>` : ""}</div>
+    if (!res?.moments) res = { moments: [{ title: "Shoes untouched by the door", raw_why: "Visual symbol of restarting", room: "reach" }] };
+    document.getElementById("bankList").innerHTML = res.moments.map(m => `
+      <div class="box"><strong>${m.title}</strong><p class="muted" style="font-size:11.5px;">Raw why: ${m.raw_why}</p><button class="btn small secondary" style="margin-top:6px;" onclick='useInStudio(${JSON.stringify(m.title + " — " + m.raw_why)}, "${m.room}", "taglish")'>Send to Studio →</button></div>
+    `).join("");
+    btn.disabled = false; btn.textContent = "Extract Filmable Moments";
+  }
+
+  function useInStudio(text, room, lang) {
+    document.getElementById("ideaInput").value = text;
+    document.getElementById("langSelect").value = lang || "taglish";
+    selectRoom(["reach","trust","affiliate"].includes(room) ? room : "reach");
+    switchTab("studio");
+  }
+
+  // REVIEW (TICK-TO-APPLY) & REPLICATE
+  async function runReview() {
+    const draft = document.getElementById("reviewInput").value.trim(); if (!draft) return alert("Paste a draft first!");
+    const btn = document.getElementById("reviewBtn"); btn.disabled = true; btn.textContent = "Reviewing...";
+    let res;
+    if (!state.demoMode) {
+      try { res = await callWorker(`Review draft line by line. KEEP what works, FIX what's weak. Language: ${document.getElementById("reviewLang").value}. Draft: ${draft}. Return ONLY JSON: {"items":[{"status":"KEEP|FIX","line":"...","note":"...","rewrite":"..."}]}.`); } catch (e) { alert(e.message); }
+    }
+    if (!res?.items) res = { items: [{ status: "FIX", line: draft.slice(0, 60), note: "Open on the moment.", rewrite: "Unahin mo yung actual moment sa first 2 seconds." }] };
+    reviewData = res.items;
+    document.getElementById("reviewItems").innerHTML = reviewData.map((it, i) => `
+      <div class="box">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span class="badge ${it.status==="KEEP"?"keep":"fix"}">${it.status}</span>
+          ${it.status==="FIX" ? `<label style="margin:0; display:flex; align-items:center; gap:5px; color:var(--text);"><input type="checkbox" class="fix-tick" data-idx="${i}" checked style="width:auto;" /> Apply fix</label>` : ""}
+        </div>
+        <div style="margin-top:5px;">${it.line}</div>
+        <div class="muted" style="font-size:11px;">${it.note||""}</div>
+        ${it.rewrite ? `<div style="color:var(--green); margin-top:4px;">→ ${it.rewrite}</div>` : ""}
+      </div>
     `).join("");
     document.getElementById("reviewOutput").style.display = "block";
-    btn.disabled = false; btn.textContent = "Review draft";
+    document.getElementById("reviewFinalBox").style.display = "none";
+    btn.disabled = false; btn.textContent = "Review Draft";
   }
 
-  function copyPolishedReview() {
-    if (!lastPolishedReview) return;
-    navigator.clipboard.writeText(lastPolishedReview);
-    alert("Polished draft copied!");
+  function applySelectedFixes() {
+    if (!reviewData) return;
+    const ticks = new Set([...document.querySelectorAll(".fix-tick:checked")].map(x => parseInt(x.dataset.idx, 10)));
+    const finalLines = reviewData.map((it, i) => (it.status === "FIX" && ticks.has(i) && it.rewrite) ? it.rewrite : it.line);
+    const box = document.getElementById("reviewFinalBox");
+    box.textContent = finalLines.join("\n\n");
+    box.style.display = "block";
   }
 
-  async function runVariations(isRefresh = false) {
-    const idea = document.getElementById("varInput").value.trim();
-    if (!idea) return alert("Enter a base idea first!");
-    const lang = document.getElementById("varLang").value;
-    const btn = isRefresh ? document.getElementById("varRefreshBtn") : document.getElementById("varBtn");
-    const originalText = btn.textContent;
-    btn.disabled = true; btn.textContent = isRefresh ? "↻ Improving..." : "Generating...";
-    if (!isRefresh) seenVariations = [];
-    let result;
+  async function runReplicate() {
+    const ref = document.getElementById("repRef").value.trim(), topic = document.getElementById("repTopic").value.trim();
+    if (!ref || !topic) return alert("Paste reference beats and your topic!");
+    const btn = document.getElementById("repBtn"); btn.disabled = true; btn.textContent = "Breaking down...";
+    let res;
+    if (!state.demoMode) {
+      try { res = await callWorker(`Break down this reference video into beats (Hook, Objection, Body, Payoff) and rewrite each beat for the user's topic in Taglish. Copy structure ONLY, never words. Ref: ${ref}. User topic: ${topic}. Return ONLY JSON: {"beats":[{"beat":"HOOK|OBJECTION|BODY|PAYOFF","theirs":"...","yours":"..."}]}.`); } catch (e) { alert(e.message); }
+    }
+    if (!res?.beats) res = { beats: [{ beat: "HOOK", theirs: ref.slice(0, 50), yours: `Walang nagsasabi sa'yo nito tungkol sa ${topic}.` }] };
+    document.getElementById("repOutput").innerHTML = res.beats.map(b => `
+      <div class="box"><span class="badge fix">${b.beat}</span><div class="muted" style="margin-top:4px;"><strong>Theirs:</strong> ${b.theirs}</div><div style="color:var(--green); margin-top:4px;"><strong>Yours:</strong> ${b.yours}</div></div>
+    `).join("");
+    btn.disabled = false; btn.textContent = "Break Down & Rewrite";
+  }
+
+  // PERSONA CHAT & KNOWLEDGE GRAPH
+  async function talkToPersona() {
+    const input = document.getElementById("personaMsg"), txt = input.value.trim(); if (!txt) return;
+    const chat = document.getElementById("personaChat");
+    chat.innerHTML += `<div class="msg user">${txt}</div>`;
+    input.value = "";
+    let reply = `Bilang ${state.persona.name}, titigil ako dito—pero sabihin mo agad sa line 2 kung bakit sulit 'to.`;
     if (!state.demoMode) {
       try {
-        const refreshRule = isRefresh && seenVariations.length ? `\nDo NOT repeat:\n${seenVariations.map(h => "- " + h).join("\n")}` : "";
-        result = await callWorker(`Turn 1 idea into 10 distinct short-form angles (reach, trust, affiliate). Language: ${lang}. Idea: ${idea}.${refreshRule} Return ONLY JSON: {"variations":[{"format":"...","room":"reach|trust|affiliate","hook":"...","angle":"..."}]}.`);
-      } catch (err) { alert("Worker error: " + err.message); }
+        const res = await callWorker(`Roleplay as this exact persona: ${JSON.stringify(state.persona)}. React honestly in natural Taglish to this creator's hook/question: "${txt}". Give 1 crisp reaction + 1 tweak. Return ONLY JSON: {"reply":"..."}.`);
+        if (res.reply) reply = res.reply;
+      } catch (e) { reply = "Worker error: " + e.message; }
     }
-    if (!result || !result.variations) {
-      result = { variations: [{ format: "Demo", room: "affiliate", hook: `Worth it ba yung ${idea}?`, angle: "Show 1 real use." }] };
-    }
-    result.variations.forEach(v => { if (v.hook) seenVariations.push(v.hook); });
-    document.getElementById("varGrid").innerHTML = result.variations.map(v => `
-      <div class="var-card"><div style="display:flex; justify-content:space-between;"><span class="badge fix">${v.format}</span><span class="muted" style="font-size:11px;">${v.room}</span></div><strong>${v.hook}</strong><p class="muted" style="font-size:12px;">${v.angle}</p><button class="btn small secondary" style="margin-top:auto;" onclick='useVariation(${JSON.stringify(v.hook + " — " + v.angle)}, "${v.room}", "${lang}")'>Use in Studio →</button></div>
-    `).join("");
-    document.getElementById("varOutput").style.display = "block";
-    document.getElementById("varRefreshBtn").style.display = "inline-block";
-    btn.disabled = false; btn.textContent = originalText;
+    chat.innerHTML += `<div class="msg bot"><strong>${state.persona.name}:</strong> ${reply}</div>`;
+    chat.scrollTop = chat.scrollHeight;
   }
 
-  function useVariation(text, room, lang) {
-    document.getElementById("ideaInput").value = text;
-    document.getElementById("langSelect").value = lang;
-    selectRoom(["reach", "trust", "affiliate"].includes(room) ? room : "reach");
-    switchTab("studio");
-    window.scrollTo({ top: 0, behavior: "smooth" });
+  function renderKnowledgeGraph() {
+    const svg = document.getElementById("knowledgeGraph");
+    const nodes = [
+      { label: "YOU", x: 180, y: 105, r: 16, c: "#f26b3a" },
+      { label: "Niche", x: 75, y: 45, r: 9, c: "#5da9ff" },
+      { label: "Story", x: 285, y: 45, r: 9, c: "#3ddc97" },
+      { label: "Persona", x: 75, y: 165, r: 9, c: "#f5c542" },
+      { label: `Scripts (${state.scripts.length})`, x: 285, y: 165, r: 9, c: "#f26b3a" },
+      { label: "Teach Rules", x: 180, y: 30, r: 8, c: "#9a9aa6" }
+    ];
+    const lines = nodes.slice(1).map(n => `<line x1="180" y1="105" x2="${n.x}" y2="${n.y}" stroke="#2a2a32" stroke-width="1.5"/>`).join("");
+    const dots = nodes.map(n => `<circle cx="${n.x}" cy="${n.y}" r="${n.r}" fill="${n.c}"/><text x="${n.x}" y="${n.y + n.r + 13}" fill="#f4f4f6" font-size="10" text-anchor="middle">${n.label}</text>`).join("");
+    svg.innerHTML = lines + dots;
   }
 
+  // EXPORT, BOARD & VIRAL REMIX
   function toMarkdown(s) {
-    const seo = s.seo_package
-      ? `\n## Affiliate SEO Package\n- **Keywords:** ${(s.seo_package.keywords || []).join(", ")}\n- **Caption:** ${s.seo_package.caption || ""}\n- **Hashtags:** ${(s.seo_package.hashtags || []).join(" ")}\n- **Disclosure:** ${s.seo_package.disclosure_note || ""}\n`
-      : "";
-    const reply = s.reply_script ? `\n## Comment-Reply Follow-Up\n${s.reply_script}\n` : "";
-    return `# ${s.title}\n\n- **0-1s Frame:** ${s.frame_0_1s || s.visual_hook || ""}\n- **Text Hook:** ${s.text_hook || ""}\n- **Spoken Hook:** ${s.spoken_hook || ""}\n- **Demo / Proof:** ${s.demo_proof || s.follow_up || ""}\n- **Skip If:** ${s.skip_if || s.value || ""}\n- **CTA:** ${s.cta || ""}\n${reply}\n## Editing Guide\n${s.edit_guide || ""}\n${seo}`;
+    return `# ${s.title}\n- **Text Hook:** ${s.text_hook||""}\n- **Spoken Hook:** ${s.spoken_hook||""}\n- **Visual Hook:** ${s.visual_hook||""}\n\n## Follow Up\n${s.follow_up||""}\n\n## Value / Demo\n${s.value||""}\n\n## CTA\n${s.cta||""}\n`;
   }
-
-  function copyMarkdown() {
-    if (!session.currentScript) return;
-    navigator.clipboard.writeText(toMarkdown(session.currentScript));
-    addLog("Copied", "Script + SEO package copied as Markdown.");
-  }
-
+  function copyMarkdown() { const s = session.scriptsBatch[session.activeIdx]; if (s) { navigator.clipboard.writeText(toMarkdown(s)); addLog("Copied", s.title); } }
   function downloadMarkdown() {
-    if (!session.currentScript) return;
-    const blob = new Blob([toMarkdown(session.currentScript)], { type: "text/markdown" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = `${(session.currentScript.title || "script").replace(/[^a-z0-9]/gi, "-").toLowerCase()}.md`;
-    a.click();
+    const s = session.scriptsBatch[session.activeIdx]; if (!s) return;
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([toMarkdown(s)], { type: "text/markdown" }));
+    a.download = `${(s.title||"script").replace(/[^a-z0-9]/gi,"-").toLowerCase()}.md`; a.click();
   }
-
   function saveCurrentScript() {
-    if (!session.currentScript) return;
-    const hasCheck = JSON.stringify(session.currentScript).toLowerCase().includes("[check]");
-    const qaBoxes = [...document.querySelectorAll(".qa-check")];
-    const qaIncomplete = activeRoom === "affiliate" && qaBoxes.some(cb => !cb.checked);
-    if ((hasCheck || qaIncomplete) && !confirm("Some [check] flags or Shop QA boxes are still unchecked. Save to board anyway?")) {
-      return;
-    }
-    state.scripts.unshift(session.currentScript);
-    persist();
-    addLog("Saved", "Added to Saved Scripts and Content Board.");
-    alert("Saved to Library & Content Board!");
+    const s = session.scriptsBatch[session.activeIdx]; if (!s) return;
+    state.scripts.unshift(s); persist(); addLog("Saved", s.title); alert("Saved to Content Board & Library!");
   }
-
-  function moveStatus(id, status) {
-    const item = state.scripts.find(x => x.id === id);
-    if (item) { item.status = status; persist(); renderBoard(); }
+  function moveStatus(id, st) { const x = state.scripts.find(i => i.id === id); if (x) { x.status = st; persist(); renderBoard(); } }
+  function remixViral(id) {
+    const x = state.scripts.find(i => i.id === id); if (!x) return;
+    document.getElementById("varInput").value = `${x.title} (Viral Winner — Hook: ${x.spoken_hook})`;
+    switchTab("ideas"); runVariations(false);
   }
 
   function renderBoard() {
-    ["idea", "drafted", "filmed", "posted"].forEach(col => {
-      const container = document.getElementById("col-" + col);
-      const items = state.scripts.filter(s => (s.status || "idea") === col);
-      container.innerHTML = items.map(s => `
-        <div class="board-card"><strong>${s.title}</strong><span class="badge fix">${s.room}</span><select style="margin-top:8px; padding:4px;" onchange="moveStatus(${s.id}, this.value)"><option value="idea" ${col==="idea"?"selected":""}>Idea</option><option value="drafted" ${col==="drafted"?"selected":""}>Drafted</option><option value="filmed" ${col==="filmed"?"selected":""}>Filmed</option><option value="posted" ${col==="posted"?"selected":""}>Posted</option></select></div>
+    ["tof","mof","bof","affiliate","filmed","posted"].forEach(col => {
+      const items = state.scripts.filter(s => (s.status || "tof") === col);
+      document.getElementById("col-" + col).innerHTML = items.map(s => `
+        <div class="board-card">
+          <strong>${s.title}</strong>
+          <span class="badge fix">${s.room}</span>
+          <select style="margin-top:6px; padding:4px; font-size:11px;" onchange="moveStatus(${s.id}, this.value)">
+            ${["tof","mof","bof","affiliate","filmed","posted"].map(c => `<option value="${c}" ${col===c?"selected":""}>${c.toUpperCase()}</option>`).join("")}
+          </select>
+          ${col === "posted" ? `<button class="btn small secondary" style="margin-top:6px; width:100%;" onclick="remixViral(${s.id})">🔥 It went viral</button>` : ""}
+        </div>
       `).join("") || `<p class="muted" style="font-size:11px;">Empty</p>`;
     });
   }
 
   function renderSaved() {
     const q = (document.getElementById("searchSaved").value || "").toLowerCase();
-    const list = state.scripts.filter(s => (s.title + " " + (s.spoken_hook || "")).toLowerCase().includes(q));
+    const list = state.scripts.filter(s => (s.title + " " + (s.spoken_hook||"")).toLowerCase().includes(q));
     document.getElementById("savedList").innerHTML = list.map(s => `
-      <div class="script-block" style="display:flex; justify-content:space-between; gap:10px; align-items:center;"><div><strong>${s.title}</strong><br/><span class="muted" style="font-size:12px;">${s.room.toUpperCase()} · ${s.language} · ${s.spoken_hook || ""}</span></div><button class="btn ghost small" onclick="deleteScript(${s.id})">Delete</button></div>
+      <div class="script-block" style="display:flex; justify-content:space-between; gap:10px; align-items:center;">
+        <div><strong>${s.title}</strong><br/><span class="muted" style="font-size:11.5px;">${s.room.toUpperCase()} · ${s.language} · ${s.spoken_hook||""}</span></div>
+        <button class="btn ghost small" onclick="state.scripts=state.scripts.filter(x=>x.id!==${s.id});persist();renderSaved();">Delete</button>
+      </div>
     `).join("") || `<p class="muted">No saved scripts yet.</p>`;
-  }
-
-  function deleteScript(id) {
-    state.scripts = state.scripts.filter(s => s.id !== id);
-    persist(); renderSaved();
   }
 
   refreshUI();
